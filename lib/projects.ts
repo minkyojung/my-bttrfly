@@ -21,6 +21,11 @@ export interface Project {
   icon?: string;
   // 기술 이름은 번역하지 않는다.
   stack?: readonly string[];
+  // 홈에서 줄을 펼쳤을 때 보이는 설명. 한 항목이 불릿 한 줄이 된다. 홈이 영어로
+  // 읽히는 자리라 영어로만 둔다. **이름**은 밝게, [말](주소)는 밝은 링크로 그려진다.
+  details?: readonly string[];
+  // 홈에서 처음부터 펼쳐 둔다. 대표작 하나에만 둔다.
+  featured?: boolean;
 }
 
 export const PROJECTS: readonly Project[] = [
@@ -29,16 +34,27 @@ export const PROJECTS: readonly Project[] = [
     name: "Octave",
     summary: {
       ko: "Claude Code를 더 잘 쓰기 위한 Mac 앱입니다.",
-      en: "a better way to use Claude Code",
+      en: "a Mac app for running Claude Code agents",
     },
     href: "https://octave-page-delta.vercel.app/",
+    details: [
+      "Built it because no IDE let me add what I needed",
+      "Runs every task in its own git worktree",
+      "Learns how a repo is tested, then checks every change against it",
+    ],
+    featured: true,
   },
   {
     slug: "fitz",
     name: "Fitz",
     summary: {
       ko: "책 번역을 위한 에이전트 하네스입니다.",
-      en: "an agent harness for translating books",
+      en: "a translation harness that learns how I edit",
     },
+    details: [
+      "Records every edit I make, and why",
+      "Hands those edits to the agent for the next book",
+      "Trains a local model on them (in progress)",
+    ],
   },
 ];

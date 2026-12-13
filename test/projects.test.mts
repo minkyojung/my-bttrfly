@@ -54,3 +54,21 @@ test("아이콘 파일이 실재한다", () => {
     );
   }
 });
+
+test("펼친 설명에 빈 줄이 없다", () => {
+  for (const project of PROJECTS) {
+    if (project.details === undefined) continue;
+    assert.ok(project.details.length > 0, `${project.slug}.details가 비어 있다`);
+    for (const line of project.details) {
+      assert.ok(line.trim(), `${project.slug}.details에 빈 줄이 있다`);
+    }
+  }
+});
+
+test("처음부터 펼쳐 두는 프로젝트는 하나 이하이고 설명이 있다", () => {
+  const featured = PROJECTS.filter((p) => p.featured);
+  assert.ok(featured.length <= 1, "featured가 둘 이상이다");
+  for (const project of featured) {
+    assert.ok(project.details, `${project.slug}는 featured인데 펼칠 설명이 없다`);
+  }
+});

@@ -25,11 +25,6 @@ interface Strings {
     exploring: string;
     more: string;
   };
-  home: {
-    // 홈의 글 섹션 라벨. post.uncategorized와 글자가 겹칠 수 있지만 쓰임이 달라
-    // 따로 둔다 — 한쪽을 고칠 때 다른 쪽이 딸려가면 안 된다.
-    writing: string;
-  };
   post: {
     uncategorized: string;
   };
@@ -60,9 +55,6 @@ const ko: Strings = {
     exploring: "Currently exploring",
     more: "More",
   },
-  home: {
-    writing: "Writing",
-  },
   post: {
     uncategorized: "Writing",
   },
@@ -91,9 +83,6 @@ const en: Strings = {
     stack: "Stack",
     exploring: "Currently exploring",
     more: "More",
-  },
-  home: {
-    writing: "Writing",
   },
   post: {
     uncategorized: "Writing",

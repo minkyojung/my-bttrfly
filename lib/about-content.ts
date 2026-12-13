@@ -27,6 +27,7 @@ export const aboutContent = {
   aboutMe: [
     "I believe good software has a point of view on how work should be done.",
     "I look for old books that deserve a second life, which is why I love **Stripe Press**.",
+    "I've been [writing in public](/writing) for four years.",
     "I also [take photos](https://www.instagram.com/williamjungfilm/), in case this software thing doesn't work out.",
   ],
   // 지금 상태 한 줄. About me의 마지막 줄로 놓이고, 앞에 강조색 점이 붙는다.

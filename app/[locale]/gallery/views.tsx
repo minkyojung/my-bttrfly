@@ -53,7 +53,7 @@ export const GALLERY_VIEWS: readonly GalleryView[] = [
   {
     id: "posts",
     title: "Post",
-    render: () => <Posts />,
+    render: (locale) => <Posts locale={locale} />,
   },
   {
     id: "article",
