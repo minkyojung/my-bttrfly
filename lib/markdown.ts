@@ -159,3 +159,56 @@ async function getPostBySlugUncached(slug: string): Promise<Post | null> {
 }
 
 export const getPostBySlug = cache(getPostBySlugUncached);
+
+// 영어판(content/posts-en/<slug>.md). 직접 쓴 글 가운데 영어로 옮긴 것만 있다.
+//
+// 파일에는 제목과 본문만 적는다. 날짜는 같은 slug의 원문(content/posts)에서
+// 가져온다 — 같은 사실을 두 곳에 적으면 한쪽만 고치게 된다. 원문이 없거나 초안으로
+// 내려가면 영어판도 함께 사라진다.
+//
+// 원문이 다른 곳에 발행된 글(external)이어도 영어판은 이 사이트에만 있으므로,
+// 원문의 주소와 출처는 물려받지 않는다.
+const englishPostsDirectory = path.join(process.cwd(), 'content/posts-en');
+
+function readEnglishPost(slug: string): Post | null {
+  const original = readPostFile(slug);
+  if (!original || original.draft) return null;
+  const fullPath = path.join(englishPostsDirectory, `${slug}.md`);
+  if (!fs.existsSync(fullPath)) return null;
+
+  const { data, content } = matter(fs.readFileSync(fullPath, 'utf8'));
+  const title = optionalString(data.title);
+  if (!title) throw new Error(`Missing title in content/posts-en/${slug}.md`);
+
+  return {
+    ...original,
+    title,
+    content,
+    preview: buildPreview(content),
+    summary: optionalString(data.summary)?.trim(),
+    imageMeta: collectImageMeta(content),
+    cover: undefined,
+    external: undefined,
+    canonical: undefined,
+    source: undefined,
+  };
+}
+
+async function getEnglishPostsUncached(): Promise<Post[]> {
+  if (!fs.existsSync(englishPostsDirectory)) return [];
+
+  return fs
+    .readdirSync(englishPostsDirectory)
+    .filter((fileName) => fileName.endsWith('.md'))
+    .map((fileName) => readEnglishPost(fileName.replace(/\.md$/, '')))
+    .filter((post): post is Post => post !== null)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
+export const getEnglishPosts = cache(getEnglishPostsUncached);
+
+async function getEnglishPostUncached(slug: string): Promise<Post | null> {
+  return readEnglishPost(slug);
+}
+
+export const getEnglishPost = cache(getEnglishPostUncached);

@@ -71,7 +71,7 @@
 
     /* Accents */
     --color-accent-warm: #ff6b35;
-    /* 새 화면의 강조색. 화면에서 두 군데에만 쓴다. accent-warm은 예전 화면이
+    /* 새 화면의 강조색. 화면에서 세 군데에만 쓴다. accent-warm은 예전 화면이
        아직 쓰고 있어 남겨 둔다 — 예전 화면을 정리할 때 함께 걷는다. */
     --color-brand: #93c5fd;
 

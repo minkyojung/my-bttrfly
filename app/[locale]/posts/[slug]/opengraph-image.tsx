@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getPostBySlug } from "@/lib/markdown";
+import { getEnglishPost, getPostBySlug } from "@/lib/markdown";
 import { formatDate } from "@/lib/utils";
 import { siteConfig } from "@/lib/site-config";
 import {
@@ -20,8 +20,9 @@ export default async function PostOpengraphImage({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const { locale, slug } = await params;
+  // /en 아래의 카드에는 영어판 제목이 들어간다.
+  const post = locale === "en" ? await getEnglishPost(slug) : await getPostBySlug(slug);
   if (!post) notFound();
 
   return ogImage(

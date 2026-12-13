@@ -3,11 +3,10 @@ import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from "./i18n";
 
 export const siteConfig = {
   url: "https://www.minkyojung.com",
-  name: "William Jung",
-  alternateName: "Minkyo Jung",
-  // 프로필에 보이는 이름. name/alternateName은 메타데이터·구조화 데이터가 쓰는
-  // 기계용 값이라 영어로 고정돼 있고, 사람이 읽는 이름만 로케일을 따른다.
-  displayName: { ko: "정민교", en: "Minkyo Jung" },
+  // 화면, 탭 제목, 검색 결과, 공유 이미지에 모두 이 이름이 나간다.
+  name: "Minkyo Jung",
+  // 예전에 쓰던 이름. 구조화 데이터에만 남겨 같은 사람임을 알린다.
+  alternateName: "William Jung",
   role: "Product Engineer",
   // 검색 결과와 링크 미리보기에 뜨는 문장. 홈의 About me·Work·Projects와 같은
   // 사실만 적는다 — 숫자가 홈과 다르면 어느 쪽도 믿을 수 없게 된다.
@@ -33,6 +32,9 @@ export const siteConfig = {
 // 구조화 데이터는 절대 URL(postUrl)이 필요하다.
 export const postPath = (slug: string) => `/posts/${slug}`;
 export const postUrl = (slug: string) => `${siteConfig.url}${postPath(slug)}`;
+// 영어판 글의 주소. 영어는 로케일 프리픽스가 붙는다(/en/posts/<slug>).
+export const englishPostPath = (slug: string) => `/en${postPath(slug)}`;
+export const englishPostUrl = (slug: string) => `${siteConfig.url}${englishPostPath(slug)}`;
 
 // canonical + hreflang을 한 번에 만든다.
 //

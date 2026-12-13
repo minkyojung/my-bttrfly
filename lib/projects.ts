@@ -51,6 +51,7 @@ export const PROJECTS: readonly Project[] = [
       ko: "책 번역을 위한 에이전트 하네스입니다.",
       en: "a translation harness that learns how I edit",
     },
+    href: "https://fitz-nine.vercel.app/",
     details: [
       "Records every edit I make, and why",
       "Hands those edits to the agent for the next book",

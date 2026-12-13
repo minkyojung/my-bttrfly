@@ -1,6 +1,6 @@
 import { PostBody } from "@/components/PostBody";
 import { SmartLink } from "@/components/ui/link";
-import { DEFAULT_LOCALE, localePath } from "@/lib/i18n";
+import { DEFAULT_LOCALE, localePath, type Locale } from "@/lib/i18n";
 import type { Post } from "@/lib/markdown";
 import { SiteHeader } from "./site-header";
 
@@ -10,7 +10,7 @@ import { SiteHeader } from "./site-header";
 // 밝기 규칙도 홈과 같다: 제목은 fg, 설명하는 말은 fg-muted, 날짜는 fg-subtle.
 // 본문의 생김새는 tailwind.config.ts의 typography.site가 정한다.
 //
-// locale을 받지 않는다: 글은 기본 로케일에만 있다.
+// 글은 한국어로 쓰고, 일부만 영어판이 있다(lib/markdown.ts의 getEnglishPost).
 
 const SOURCE_LABEL = { disquiet: "Disquiet", substack: "Substack" } as const;
 
@@ -24,7 +24,14 @@ function longDate(date: string) {
   });
 }
 
-export function PostArticle({ post }: { post: Post }) {
+export function PostArticle({
+  post,
+  locale = DEFAULT_LOCALE,
+}: {
+  post: Post;
+  // 영어판이면 "en". 머리 줄의 이름과 아래의 Home이 같은 로케일의 홈으로 간다.
+  locale?: Locale;
+}) {
   // 출처 이름을 모르면 원문 주소의 도메인을 적는다.
   const origin = post.source
     ? SOURCE_LABEL[post.source]
@@ -33,7 +40,7 @@ export function PostArticle({ post }: { post: Post }) {
   return (
     <main className="min-h-screen break-keep bg-background pb-24 pt-16 font-sans text-sm font-normal leading-relaxed tracking-normal">
       <div className="mx-auto max-w-xl px-6">
-        <SiteHeader locale={DEFAULT_LOCALE} />
+        <SiteHeader locale={locale} />
 
         <article className="mt-12">
           <header>
@@ -63,7 +70,7 @@ export function PostArticle({ post }: { post: Post }) {
 
         <footer className="mt-16">
           <SmartLink
-            href={localePath(DEFAULT_LOCALE, "/")}
+            href={localePath(locale, "/")}
             className="text-fg-muted no-underline transition-colors duration-150 hover:text-fg"
           >
             ← Home

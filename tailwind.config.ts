@@ -319,7 +319,8 @@ const config: Config = {
               marginBottom: "1.5em",
             },
             img: {
-              borderRadius: "var(--radius-sm)",
+              // 사진은 모서리를 둥글리지 않고 찍힌 그대로 싣는다.
+              borderRadius: "0",
               marginTop: "2em",
               marginBottom: "2em",
             },

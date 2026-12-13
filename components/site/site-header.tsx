@@ -21,8 +21,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <AvatarImage src="/images/profile.png" alt="" className="object-cover" />
           <AvatarFallback className="text-[9px] text-fg-muted">MJ</AvatarFallback>
         </Avatar>
-        {/* 홈과 같이 영어로 적는다. */}
-        {siteConfig.displayName.en}
+        {siteConfig.name}
       </SmartLink>
       <ContactLinks />
     </header>

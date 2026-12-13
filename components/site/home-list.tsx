@@ -1,19 +1,18 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowMoveDownRightIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { SmartLink } from "@/components/ui/link";
 import { aboutContent } from "@/lib/about-content";
 import { localePath, type Locale } from "@/lib/i18n";
+import { getEnglishPosts } from "@/lib/markdown";
 import { parseMarks } from "@/lib/markup";
 import { PROJECTS } from "@/lib/projects";
-import { siteConfig } from "@/lib/site-config";
+import { englishPostPath, siteConfig } from "@/lib/site-config";
 import { WORK } from "@/lib/work";
 import { ContactLinks } from "./contact-links";
 import { ContributionGraph } from "./contribution-graph";
 import { ExpandableLine } from "./expandable-line";
 
-// 홈: 한 페이지에 소개, 경력, 프로젝트를 한 열로 싣는다. 글 목록은 /writing에 있고,
-// About me의 한 줄이 그리로 가는 입구다.
+// 홈: 한 페이지에 소개, 경력, 프로젝트, 영어로 옮긴 글을 한 열로 싣는다. 글 전체
+// 목록은 /writing에 있고, About me의 한 줄이 그리로 가는 입구다.
 //
 // 중요도는 크기가 아니라 밝기 세 단계로만 나눈다.
 //   fg        — 고유명사(회사, 프로젝트, 글 제목). 밝은 글자만 따라 읽어도 요지가 읽힌다.
@@ -98,49 +97,29 @@ function Emphasis({ text }: { text: string }) {
   });
 }
 
-// 펼친 줄 아래의 설명, 한 항목에 한 줄.
-// Work는 꺾인 화살표로 — 왼쪽에 기간 칸이 있어, 윗줄에 딸렸다는 표시가 필요하다.
-// Projects는 속이 빈 불릿으로 — 윗줄이 이미 불릿이라 한 단계 안쪽이라는 것만 알리면 된다.
-function Details({
-  lines,
-  marker,
-}: {
-  lines: readonly string[];
-  marker: "arrow" | "bullet";
-}) {
-  if (marker === "bullet") {
-    return (
-      <ul className="list-[circle] space-y-0.5 pb-2 pl-4 pt-0.5 text-fg-muted marker:text-fg-subtle">
-        {lines.map((line) => (
-          <li key={line} className="pl-1">
-            <Emphasis text={line} />
-          </li>
-        ))}
-      </ul>
-    );
-  }
-
+// 펼친 줄 아래의 설명, 한 항목에 한 줄. 속이 빈 불릿이라 윗줄보다 한 단계 안쪽으로
+// 읽힌다. indent는 Work처럼 왼쪽에 기간 칸이 있는 줄에서 켠다 — 불릿이 기간 칸을
+// 건너 이름 아래에서 시작한다(w-20 + gap-4 = ml-24).
+function Details({ lines, indent }: { lines: readonly string[]; indent?: boolean }) {
   return (
-    <ul className="space-y-0.5 pb-2 pt-0.5">
+    <ul
+      className={`list-[circle] space-y-0.5 pb-2 pl-4 pt-0.5 text-fg-muted marker:text-fg-subtle ${
+        indent ? "ml-24" : ""
+      }`}
+    >
       {lines.map((line) => (
-        <li key={line} className="flex gap-4">
-          <span className="w-20 shrink-0" />
-          <HugeiconsIcon
-            icon={ArrowMoveDownRightIcon}
-            aria-hidden
-            strokeWidth={1.5}
-            className="mt-1 size-3.5 shrink-0 text-fg-subtle"
-          />
-          <span className="min-w-0 flex-1 text-fg-muted">
-            <Emphasis text={line} />
-          </span>
+        <li key={line} className="pl-1">
+          <Emphasis text={line} />
         </li>
       ))}
     </ul>
   );
 }
 
-export function HomeList({ locale }: { locale: Locale }) {
+export async function HomeList({ locale }: { locale: Locale }) {
+  // 영어로 옮긴 글만 싣는다. 최신순으로 온다.
+  const writing = await getEnglishPosts();
+
   return (
     <main className="group/page min-h-screen break-keep bg-background pb-24 pt-16 font-sans text-sm font-normal leading-relaxed tracking-normal">
       <div className="mx-auto max-w-xl px-6">
@@ -151,8 +130,7 @@ export function HomeList({ locale }: { locale: Locale }) {
               <AvatarImage src="/images/profile.png" alt="" className="object-cover" />
               <AvatarFallback className="text-[9px] text-fg-muted">MJ</AvatarFallback>
             </Avatar>
-            {/* About me와 같이 홈은 영어로 읽힌다. */}
-            <h1 className="font-medium text-fg">{siteConfig.displayName.en}</h1>
+            <h1 className="font-medium text-fg">{siteConfig.name}</h1>
           </div>
           <ContactLinks />
         </header>
@@ -170,7 +148,7 @@ export function HomeList({ locale }: { locale: Locale }) {
                 <Emphasis text={line} />
               </li>
             ))}
-            {/* 강조색은 두 군데에만 쓴다 — 지금 일할 수 있다는 이 표시와, Work의 성과 숫자. */}
+            {/* 강조색은 세 군데에만 쓴다 — 지금 일할 수 있다는 이 표시, Work의 성과 숫자, 프로젝트 이름. */}
             <li className="pl-1 marker:text-brand">{aboutContent.status}</li>
           </ul>
         </section>
@@ -189,7 +167,7 @@ export function HomeList({ locale }: { locale: Locale }) {
                 />
               );
 
-              // 설명이 있는 줄은 누르면 그 아래로 펼쳐진다. 꺾인 화살표는 윗줄에 딸린 말이라는 표시다.
+              // 설명이 있는 줄은 누르면 그 아래로 펼쳐진다.
               return work.description ? (
                 // 처음부터 펼쳐 둔다 — 누르지 않아도 그 줄이 무슨 뜻인지 읽혀야 한다.
                 <ExpandableLine
@@ -198,7 +176,7 @@ export function HomeList({ locale }: { locale: Locale }) {
                   className={LINE}
                   defaultOpen
                 >
-                  <Details lines={work.description} marker="arrow" />
+                  <Details lines={work.description} indent />
                 </ExpandableLine>
               ) : (
                 <li
@@ -224,7 +202,11 @@ export function HomeList({ locale }: { locale: Locale }) {
               const summary = <span className="text-fg-muted">, {project.summary.en}</span>;
 
               const name = href ? (
-                <SmartLink href={href} className="text-fg no-underline">
+                // 프로젝트 이름은 강조색에 밑줄 — 눌러서 실물을 볼 수 있다는 표시다.
+                <SmartLink
+                  href={href}
+                  className="text-brand underline decoration-brand/40 underline-offset-4 transition-opacity duration-150 hover:opacity-60"
+                >
                   {project.name}
                 </SmartLink>
               ) : (
@@ -242,7 +224,7 @@ export function HomeList({ locale }: { locale: Locale }) {
                     lead={name}
                     row={<span className="min-w-0 flex-1">{summary}</span>}
                   >
-                    <Details lines={project.details} marker="bullet" />
+                    <Details lines={project.details} />
                   </ExpandableLine>
                 );
               }
@@ -254,6 +236,27 @@ export function HomeList({ locale }: { locale: Locale }) {
                 </li>
               );
             })}
+          </ul>
+        </section>
+
+        {/* 영어판이 있는 글만. 전부는 /writing에 있다. */}
+        <section className="mt-12">
+          <Heading>Writing</Heading>
+          {/* 제목만 있는 줄이라 Work보다 한 단계 촘촘하게 둔다(줄 사이 간격 없음). */}
+          <ul>
+            {writing.map((post) => (
+              <li
+                key={post.slug}
+                data-line
+                className={`flex items-baseline gap-4 py-0.5 ${LINE}`}
+              >
+                <LineContent
+                  aside={post.date.slice(0, 4)}
+                  name={post.title}
+                  href={englishPostPath(post.slug)}
+                />
+              </li>
+            ))}
           </ul>
         </section>
       </div>
