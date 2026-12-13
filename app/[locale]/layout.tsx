@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import "../globals.css";
-import { NavBar } from "@/components/NavBar";
 import { JsonLd } from "@/components/JsonLd";
 import { TalkButton } from "@/components/TalkButton";
 import { personSchema, siteConfig, alternatesFor } from "@/lib/site-config";
@@ -86,7 +85,6 @@ export default async function RootLayout({
     <html lang={HTML_LANG[locale]} className={figtree.variable}>
       <body className="antialiased">
         <JsonLd data={personSchema()} />
-        <NavBar locale={locale} />
         {children}
         {isTalkEnabled() && <TalkButton locale={locale} />}
       </body>
