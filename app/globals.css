@@ -90,6 +90,13 @@
     --width-wide: 1200px;
   }
 
+  /* 색을 적지 않은 border는 사이트의 경계선 색을 쓴다. Tailwind 기본값은
+     밝은 회색(gray-200)이라, 색 없이 border만 쓰는 shadcn/ui 부품이 어두운
+     배경에서 흰 테두리로 튄다. */
+  * {
+    @apply border-border;
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -104,7 +111,7 @@
   body {
     color: var(--color-fg);
     background-color: var(--color-bg);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: theme('fontFamily.sans');
     line-height: 30px;
     font-size: 18px;
     font-weight: 600;

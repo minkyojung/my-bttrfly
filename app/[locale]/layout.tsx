@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Figtree } from "next/font/google";
 import "../globals.css";
 import { NavBar } from "@/components/NavBar";
 import { JsonLd } from "@/components/JsonLd";
@@ -13,6 +14,15 @@ import {
 // 본문 sans(Pretendard)와 제목·자기소개용 serif(BookkMyungjo)는 globals.css의
 // @font-face + body 규칙이 이미 맡고 있다 — 여기서 next/font로 또 로드하면
 // 같은 종류의 폰트를 두 번 받는다.
+//
+// Figtree만 여기서 싣는다. 라틴 글자 전용이라 위의 둘과 겹치지 않고, next/font가
+// 빌드할 때 파일을 받아 같은 도메인에서 내보낸다. tailwind.config.ts의
+// fontFamily.sans가 이 변수를 맨 앞에 둔다.
+const figtree = Figtree({
+  subsets: ["latin"],
+  variable: "--font-figtree",
+  display: "swap",
+});
 
 // 이 파일이 루트 레이아웃이다(app/layout.tsx는 없다). 모든 라우트를 [locale] 아래
 // 둔 이유가 여기 있다 — <html lang>은 루트 레이아웃에서만 정할 수 있고, 루트가
@@ -71,7 +81,7 @@ export default async function RootLayout({
   const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
 
   return (
-    <html lang={HTML_LANG[locale]}>
+    <html lang={HTML_LANG[locale]} className={figtree.variable}>
       <body className="antialiased">
         <JsonLd data={personSchema()} />
         <NavBar locale={locale} />

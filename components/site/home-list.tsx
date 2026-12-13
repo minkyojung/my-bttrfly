@@ -1,0 +1,181 @@
+import { SmartLink } from "@/components/ui/link";
+import { aboutContent } from "@/lib/about-content";
+import { CONTACT_LOGOS } from "@/lib/contact-logos";
+import { DEFAULT_LOCALE, localePath, type Locale } from "@/lib/i18n";
+import { getAllPosts } from "@/lib/markdown";
+import { PROJECTS } from "@/lib/projects";
+import { postPath, siteConfig } from "@/lib/site-config";
+import { WORK } from "@/lib/work";
+
+// 홈 후보: 한 페이지에 소개, 경력, 프로젝트, 글을 한 열로 싣는다.
+//
+// 중요도는 크기가 아니라 밝기 세 단계로만 나눈다.
+//   fg        — 고유명사(회사, 프로젝트, 글 제목). 밝은 글자만 따라 읽어도 요지가 읽힌다.
+//   fg-muted  — 그것을 설명하는 말(역할, 한 줄 설명, 소개).
+//   fg-subtle — 위치를 알려주는 말(섹션 라벨, 연도, 날짜, 숫자).
+// 크기·굵기까지 바꾸면 이 위계가 흐려진다 — 굵기는 섹션 라벨에만 쓴다.
+
+// 한 줄에 마우스를 올리면 나머지 줄이 한 단계 어두워진다 — 밝기로 중요도를 나누는
+// 규칙을 움직임에도 그대로 쓴다. 맨 바깥의 group/page가 '어느 줄이든 올라가
+// 있는가'를 알려준다. hover를 지원하는 기기에서만 켠다: 터치에서는 탭한 뒤에도
+// hover가 남아 화면이 어두운 채로 굳는다.
+const LINE =
+  "transition-opacity duration-200 motion-reduce:transition-none [@media(hover:hover)]:group-has-[[data-line]:hover]/page:opacity-40 [@media(hover:hover)]:hover:!opacity-100";
+
+// 사이트 안 경로에는 로케일을 붙이고, 바깥 주소는 그대로 둔다.
+function resolve(href: string | undefined, locale: Locale) {
+  return href?.startsWith("/") ? localePath(locale, href) : href;
+}
+
+function Heading({ children }: { children: React.ReactNode }) {
+  return <h2 className="mb-3 font-medium text-fg">{children}</h2>;
+}
+
+// 한 줄: 왼쪽 칸(연도·기간), `이름, 설명`, 오른쪽 끝(숫자).
+function Line({
+  aside,
+  name,
+  detail,
+  href,
+  metric,
+}: {
+  aside?: string;
+  name: string;
+  detail?: string;
+  href?: string;
+  metric?: string;
+}) {
+  return (
+    <li data-line className={`flex items-baseline gap-4 py-1 ${LINE}`}>
+      <span className="w-20 shrink-0 tabular-nums text-fg-subtle">{aside}</span>
+      <span className="min-w-0 flex-1">
+        {href ? (
+          <SmartLink
+            href={href}
+            className="text-fg no-underline"
+          >
+            {name}
+          </SmartLink>
+        ) : (
+          <span className="text-fg">{name}</span>
+        )}
+        {detail && <span className="text-fg-muted">, {detail}</span>}
+      </span>
+      {metric && (
+        <span className="shrink-0 tabular-nums text-fg-subtle">{metric}</span>
+      )}
+    </li>
+  );
+}
+
+// YYYY-MM-DD를 직접 쪼갠다 — Date로 파싱하면 UTC 기준이라 날짜가 하루 밀릴 수 있다.
+function monthDay(date: string) {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+}
+
+export async function HomeList({ locale }: { locale: Locale }) {
+  // 초안을 빼고 최신순으로 온다. 연도마다 묶어 연도는 한 번만 쓴다.
+  const posts = await getAllPosts();
+  const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))];
+
+  const contacts = [
+    { label: "GitHub", href: siteConfig.social.github.url },
+    { label: "Email", href: `mailto:${siteConfig.email}` },
+    { label: "Substack", href: siteConfig.social.substack },
+  ] as const;
+
+  return (
+    <main className="group/page min-h-screen break-keep bg-background pb-24 pt-24 font-sans text-sm font-normal leading-relaxed tracking-normal">
+      <div className="mx-auto max-w-md px-6">
+        <header className="flex items-center justify-between">
+          <h1 className="font-medium text-fg">{siteConfig.displayName[locale]}</h1>
+          <nav className="flex gap-4">
+            {contacts.map((contact) => (
+              <SmartLink
+                key={contact.label}
+                href={contact.href}
+                // 로고만 보이므로 이름은 여기서 읽힌다.
+                aria-label={contact.label}
+                className="text-fg-muted transition-colors duration-150 hover:text-fg"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-4">
+                  <path d={CONTACT_LOGOS[contact.label]} />
+                </svg>
+              </SmartLink>
+            ))}
+          </nav>
+        </header>
+
+        <section className="mt-12">
+          <Heading>About me</Heading>
+          {aboutContent.intro[locale].map((paragraph) => (
+            <p key={paragraph} className="text-fg-muted">
+              {paragraph}
+            </p>
+          ))}
+        </section>
+
+        <section className="mt-12">
+          <Heading>Work</Heading>
+          <ul>
+            {WORK.map((work) => (
+              <Line
+                key={work.period}
+                aside={work.period}
+                name={work.name[locale]}
+                detail={work.role?.[locale]}
+                href={resolve(work.href, locale)}
+                metric={work.metric}
+              />
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-12">
+          <Heading>Projects</Heading>
+          <ul>
+            {PROJECTS.map((project) => (
+              <Line
+                key={project.slug}
+                name={project.name}
+                detail={project.summary[locale]}
+                href={resolve(project.href, locale)}
+              />
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-12">
+          <Heading>Writing</Heading>
+          {years.map((year) => (
+            <div key={year} className="mb-5 flex gap-4">
+              <span className="w-20 shrink-0 tabular-nums text-fg-subtle">{year}</span>
+              <ul className="min-w-0 flex-1 space-y-2.5">
+                {posts
+                  .filter((post) => post.date.startsWith(year))
+                  .map((post) => (
+                    <li key={post.slug} data-line className={LINE}>
+                      {/* 글은 기본 로케일에만 있다. 본문이 다른 곳에 있는 글은 원문으로 보낸다. */}
+                      <SmartLink
+                        href={post.external ?? localePath(DEFAULT_LOCALE, postPath(post.slug))}
+                        className="block no-underline"
+                      >
+                        <span className="text-fg">{post.title}</span>
+                        <span className="block text-xs text-fg-subtle">
+                          {monthDay(post.date)}
+                        </span>
+                      </SmartLink>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      </div>
+    </main>
+  );
+}

@@ -1,5 +1,12 @@
 import type { Config } from "tailwindcss";
 
+// shadcn/ui 토큰은 새 색을 들이지 않고 기존 --color-* 변수를 가리킨다 — 값이
+// 두 벌이 되면 한쪽만 고치게 된다. color-mix로 감싸는 이유: shadcn 부품은
+// bg-primary/90처럼 투명도 수식을 쓰는데, Tailwind 3은 var() 문자열 색에
+// <alpha-value> 자리가 없으면 그 클래스를 아예 만들지 않는다.
+const token = (name: string) =>
+  `color-mix(in srgb, var(${name}) calc(<alpha-value> * 100%), transparent)`;
+
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -25,7 +32,40 @@ const config: Config = {
         },
         accent: {
           warm: "var(--color-accent-warm)",
+          DEFAULT: token("--color-surface-elevated"),
+          foreground: token("--color-fg"),
         },
+        // shadcn/ui가 기대하는 이름들. 위의 사이트 토큰과 같은 변수를 본다.
+        // border는 위의 border.DEFAULT가 그대로 그 역할을 한다.
+        background: token("--color-bg"),
+        foreground: token("--color-fg"),
+        card: {
+          DEFAULT: token("--color-surface"),
+          foreground: token("--color-fg"),
+        },
+        popover: {
+          DEFAULT: token("--color-surface"),
+          foreground: token("--color-fg"),
+        },
+        primary: {
+          DEFAULT: token("--color-fg"),
+          foreground: token("--color-bg"),
+        },
+        secondary: {
+          DEFAULT: token("--color-surface-elevated"),
+          foreground: token("--color-fg"),
+        },
+        muted: {
+          DEFAULT: token("--color-surface"),
+          foreground: token("--color-fg-muted"),
+        },
+        // 사이트의 신호색은 하나뿐이다(오류 화면도 이 색을 쓴다).
+        destructive: {
+          DEFAULT: token("--color-accent-warm"),
+          foreground: token("--color-fg"),
+        },
+        input: token("--color-border-strong"),
+        ring: token("--color-fg-subtle"),
       },
       borderRadius: {
         sm: "var(--radius-sm)",
@@ -43,6 +83,10 @@ const config: Config = {
         wide: "var(--width-wide)",
       },
       fontFamily: {
+        // 라틴 글자는 Figtree(app/[locale]/layout.tsx가 싣는다). Figtree에는 한글이
+        // 없어 한글은 뒤의 글꼴로 넘어간다 — Apple 기기에서는 Apple SD 산돌고딕 Neo,
+        // 그 밖에서는 Pretendard.
+        sans: ["var(--font-figtree)", "-apple-system", "BlinkMacSystemFont", "'Pretendard'", "'Segoe UI'", "sans-serif"],
         serif: ["'BookkMyungjo'", "'KoPub Batang'", "'Noto Serif KR'", "'Batang'", "'Georgia'", "serif"],
       },
       // 글 본문의 타이포그래피 단일 출처. 본문을 렌더하는 곳이 `prose` 하나만
