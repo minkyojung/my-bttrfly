@@ -71,6 +71,9 @@
 
     /* Accents */
     --color-accent-warm: #ff6b35;
+    /* 새 화면의 강조색. 화면에서 세 군데에만 쓴다. accent-warm은 예전 화면이
+       아직 쓰고 있어 남겨 둔다 — 예전 화면을 정리할 때 함께 걷는다. */
+    --color-brand: #93c5fd;
 
     /* Radii */
     --radius-sm: 3px;
@@ -79,15 +82,23 @@
     /* Elevation — 문단 위에 떠서 본문을 가리는 것은 프리뷰 카드뿐이다. */
     --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.45);
 
-    /* Layering. 겹치는 것이 둘뿐이라 값도 둘이다 —
-       프리뷰 카드는 본문 위에, 내비게이션은 그 위에 온다. */
+    /* Layering. 겹치는 것이 셋이라 값도 셋이다 —
+       프리뷰 카드는 본문 위에, 통화 버튼·창은 그 위에, 내비게이션은 맨 위에 온다. */
     --z-popover: 50;
+    --z-talk: 60;
     --z-nav: 100;
 
     /* Layout */
     /* 읽는 폭(글 본문·프로필). 넓은 폭은 글 목록 그리드가 쓴다. */
     --content-width: 600px;
     --width-wide: 1200px;
+  }
+
+  /* 색을 적지 않은 border는 사이트의 경계선 색을 쓴다. Tailwind 기본값은
+     밝은 회색(gray-200)이라, 색 없이 border만 쓰는 shadcn/ui 부품이 어두운
+     배경에서 흰 테두리로 튄다. */
+  * {
+    @apply border-border;
   }
 
   html {
@@ -104,7 +115,7 @@
   body {
     color: var(--color-fg);
     background-color: var(--color-bg);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: theme('fontFamily.sans');
     line-height: 30px;
     font-size: 18px;
     font-weight: 600;

@@ -29,8 +29,8 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // 정적 자산과 로케일이 없는 라우트(robots/sitemap/llms.txt)는 건드리지 않는다.
+  // 정적 자산과 로케일이 없는 라우트(robots/sitemap/llms.txt/api)는 건드리지 않는다.
   matcher: [
-    "/((?!_next/|images/|fonts/|badges/|robots\\.txt|sitemap\\.xml|llms\\.txt|favicon\\.ico).*)",
+    "/((?!_next/|api/|images/|fonts/|badges/|robots\\.txt|sitemap\\.xml|llms\\.txt|favicon\\.ico).*)",
   ],
 };

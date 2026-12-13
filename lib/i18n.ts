@@ -25,25 +25,6 @@ export function localePath(locale: Locale, path: string): string {
   return locale === DEFAULT_LOCALE ? clean || "/" : `/${locale}${clean}`;
 }
 
-// 로케일 대응 화면이 없는 경로. 글 31편과 섹션 목록은 사실상 한국어 콘텐츠라
-// 번역 대상이 아니고, /ko/와 /en/ 양쪽에 두면 한쪽은 중복 콘텐츠거나 404가 된다.
-// 그래서 기본 로케일에만 존재한다 — 언어 토글은 여기서 홈으로 빠진다.
-const UNLOCALIZED_PREFIXES = ["/posts", "/columns"];
-
-export function hasLocaleVariant(path: string): boolean {
-  return !UNLOCALIZED_PREFIXES.some(
-    (prefix) => path === prefix || path.startsWith(`${prefix}/`)
-  );
-}
-
-// 주소창 경로에서 로케일 프리픽스를 걷어낸 '순수 경로'.
-export function stripLocale(path: string): string {
-  const segments = path.split("/");
-  if (!isLocale(segments[1] ?? "")) return path;
-  const rest = segments.slice(2).join("/");
-  return rest ? `/${rest}` : "/";
-}
-
 // <html lang>에 넣는 BCP 47 태그.
 export const HTML_LANG: Record<Locale, string> = {
   ko: "ko-KR",

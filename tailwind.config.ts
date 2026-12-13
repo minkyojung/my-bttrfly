@@ -1,5 +1,12 @@
 import type { Config } from "tailwindcss";
 
+// shadcn/ui 토큰은 새 색을 들이지 않고 기존 --color-* 변수를 가리킨다 — 값이
+// 두 벌이 되면 한쪽만 고치게 된다. color-mix로 감싸는 이유: shadcn 부품은
+// bg-primary/90처럼 투명도 수식을 쓰는데, Tailwind 3은 var() 문자열 색에
+// <alpha-value> 자리가 없으면 그 클래스를 아예 만들지 않는다.
+const token = (name: string) =>
+  `color-mix(in srgb, var(${name}) calc(<alpha-value> * 100%), transparent)`;
+
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -25,7 +32,42 @@ const config: Config = {
         },
         accent: {
           warm: "var(--color-accent-warm)",
+          DEFAULT: token("--color-surface-elevated"),
+          foreground: token("--color-fg"),
         },
+        // 강조색. shadcn/ui의 accent는 호버 배경이라는 다른 뜻이어서 이름을 따로 둔다.
+        brand: "var(--color-brand)",
+        // shadcn/ui가 기대하는 이름들. 위의 사이트 토큰과 같은 변수를 본다.
+        // border는 위의 border.DEFAULT가 그대로 그 역할을 한다.
+        background: token("--color-bg"),
+        foreground: token("--color-fg"),
+        card: {
+          DEFAULT: token("--color-surface"),
+          foreground: token("--color-fg"),
+        },
+        popover: {
+          DEFAULT: token("--color-surface"),
+          foreground: token("--color-fg"),
+        },
+        primary: {
+          DEFAULT: token("--color-fg"),
+          foreground: token("--color-bg"),
+        },
+        secondary: {
+          DEFAULT: token("--color-surface-elevated"),
+          foreground: token("--color-fg"),
+        },
+        muted: {
+          DEFAULT: token("--color-surface"),
+          foreground: token("--color-fg-muted"),
+        },
+        // 사이트의 신호색은 하나뿐이다(오류 화면도 이 색을 쓴다).
+        destructive: {
+          DEFAULT: token("--color-accent-warm"),
+          foreground: token("--color-fg"),
+        },
+        input: token("--color-border-strong"),
+        ring: token("--color-fg-subtle"),
       },
       borderRadius: {
         sm: "var(--radius-sm)",
@@ -36,6 +78,7 @@ const config: Config = {
       },
       zIndex: {
         popover: "var(--z-popover)",
+        talk: "var(--z-talk)",
         nav: "var(--z-nav)",
       },
       maxWidth: {
@@ -43,6 +86,10 @@ const config: Config = {
         wide: "var(--width-wide)",
       },
       fontFamily: {
+        // 라틴 글자는 Figtree(app/[locale]/layout.tsx가 싣는다). Figtree에는 한글이
+        // 없어 한글은 뒤의 글꼴로 넘어간다 — Apple 기기에서는 Apple SD 산돌고딕 Neo,
+        // 그 밖에서는 Pretendard.
+        sans: ["var(--font-figtree)", "-apple-system", "BlinkMacSystemFont", "'Pretendard'", "'Segoe UI'", "sans-serif"],
         serif: ["'BookkMyungjo'", "'KoPub Batang'", "'Noto Serif KR'", "'Batang'", "'Georgia'", "serif"],
       },
       // 글 본문의 타이포그래피 단일 출처. 본문을 렌더하는 곳이 `prose` 하나만
@@ -196,6 +243,102 @@ const config: Config = {
             "--tw-prose-counters": "var(--color-fg)",
             "--tw-prose-bullets": "var(--color-fg)",
             "--tw-prose-hr": "var(--color-fg-subtle)",
+          },
+        },
+        // 새 화면(components/site)의 본문. `prose prose-site`로 쓴다 — 위의
+        // DEFAULT 위에 얹혀 달라지는 것만 적는다. DEFAULT를 바로 고치지 않는
+        // 이유: 예전 화면들(/now, /books 등)이 아직 그것을 쓴다. 그 화면들을
+        // 다 옮기면 이 내용을 DEFAULT로 올리고 변형을 지운다.
+        //
+        // 홈 목록과 같은 규칙을 따른다: 글꼴은 sans, 위계는 밝기로 나눈다.
+        // 크기만 홈(14px)보다 크다 — 긴 글을 읽는 크기는 목록을 훑는 크기와 다르다.
+        //
+        // 아래에서 플러그인·DEFAULT의 규칙을 다시 적는 곳이 여럿이다. 선택자가
+        // 전부 :where()라 우선순위가 같고, 뒤에 나오는 이 변형의 `p` 하나가
+        // 앞선 `li p`나 `> :first-child`까지 덮어 버리기 때문이다.
+        site: {
+          css: {
+            fontFamily: theme("fontFamily.sans").join(", "),
+            fontSize: "16px",
+            lineHeight: "1.75",
+            // body의 기본 자간(-0.03em)은 예전 화면의 것이다.
+            letterSpacing: "0",
+
+            "h1, h2, h3, h4, h5, h6": { fontWeight: "500" },
+            h1: {
+              fontSize: "1.25rem",
+              lineHeight: "1.4",
+              marginTop: "2.5em",
+              marginBottom: "0.75em",
+            },
+            h2: {
+              fontSize: "1.125rem",
+              lineHeight: "1.4",
+              marginTop: "2.5em",
+              marginBottom: "0.75em",
+            },
+            h3: {
+              fontSize: "1rem",
+              lineHeight: "1.5",
+              marginTop: "2em",
+              marginBottom: "0.5em",
+            },
+            p: { marginTop: "1.5em", marginBottom: "1.5em" },
+            // 강조는 밝기와 굵기로만 한다. 한글에는 기울임꼴이 없어 브라우저가
+            // 글자를 억지로 눕히므로 인용문도 세우고, 대신 한 단계 어둡게 둔다.
+            strong: { fontWeight: "600" },
+            em: { fontStyle: "normal", color: "var(--color-fg-muted)" },
+            a: {
+              fontWeight: "400",
+              textDecorationColor: "var(--color-fg-subtle)",
+              textUnderlineOffset: "4px",
+            },
+            blockquote: {
+              fontStyle: "normal",
+              fontWeight: "400",
+              marginTop: "1.5em",
+              marginBottom: "1.5em",
+            },
+            "blockquote p": { marginTop: "0.5em", marginBottom: "0.5em" },
+            ul: { marginTop: "1.5em", marginBottom: "1.5em" },
+            ol: { marginTop: "1.5em", marginBottom: "1.5em" },
+            li: { marginTop: "0.375em", marginBottom: "0.375em" },
+            "li > ul, li > ol": {
+              marginTop: "0.375em",
+              marginBottom: "0.375em",
+            },
+            "li p": { marginTop: "0.375em", marginBottom: "0.375em" },
+            "li > p:first-child": { marginTop: "0.375em" },
+            "li > p:last-child": { marginBottom: "0.375em" },
+            "table th p, table td p": { marginTop: "0", marginBottom: "0" },
+            hr: { marginTop: "2.5em", marginBottom: "2.5em" },
+            pre: {
+              fontSize: "0.875em",
+              lineHeight: "1.6",
+              marginTop: "1.5em",
+              marginBottom: "1.5em",
+            },
+            img: {
+              // 사진은 모서리를 둥글리지 않고 찍힌 그대로 싣는다.
+              borderRadius: "0",
+              marginTop: "2em",
+              marginBottom: "2em",
+            },
+            // 제목 바로 아래와 본문의 처음·끝에는 문단 여백을 두지 않는다.
+            "h1 + *, h2 + *, h3 + *, h4 + *, hr + *": { marginTop: "0" },
+            "> :first-child": { marginTop: "0" },
+            "> :last-child": { marginBottom: "0" },
+
+            // 본문은 흰색보다 한 단계 눌러 둔다 — 긴 글을 순백으로 읽으면 눈이
+            // 부시고, 제목·굵은 글씨·링크가 밝기로 구분될 자리도 없어진다.
+            // fg-muted는 긴 글을 읽기에는 너무 어두워 그 사이 값을 쓴다.
+            "--tw-prose-body":
+              "color-mix(in srgb, var(--color-fg) 80%, var(--color-bg))",
+            "--tw-prose-quotes": "var(--color-fg-muted)",
+            "--tw-prose-quote-borders": "var(--color-fg-subtle)",
+            "--tw-prose-counters": "var(--color-fg-subtle)",
+            "--tw-prose-bullets": "var(--color-fg-subtle)",
+            "--tw-prose-hr": "var(--color-border-strong)",
           },
         },
       }),

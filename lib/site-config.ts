@@ -1,18 +1,17 @@
-import type { Metadata } from "next";
 import { aboutContent, MACHINE_LOCALE } from "./about-content";
-import type { NavEntry } from "./nav-entries";
 import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from "./i18n";
 
 export const siteConfig = {
   url: "https://www.minkyojung.com",
-  name: "William Jung",
-  alternateName: "Minkyo Jung",
-  // 프로필에 보이는 이름. name/alternateName은 메타데이터·구조화 데이터가 쓰는
-  // 기계용 값이라 영어로 고정돼 있고, 사람이 읽는 이름만 로케일을 따른다.
-  displayName: { ko: "정민교", en: "Minkyo Jung" },
-  role: "Operator × Engineer",
+  // 화면, 탭 제목, 검색 결과, 공유 이미지에 모두 이 이름이 나간다.
+  name: "Minkyo Jung",
+  // 예전에 쓰던 이름. 구조화 데이터에만 남겨 같은 사람임을 알린다.
+  alternateName: "William Jung",
+  role: "Product Engineer",
+  // 검색 결과와 링크 미리보기에 뜨는 문장. 홈의 About me·Work·Projects와 같은
+  // 사실만 적는다 — 숫자가 홈과 다르면 어느 쪽도 믿을 수 없게 된다.
   description:
-    "Operator × engineer. Previously led operations at Disquiet, growing the community from 15,000 to 100,000 members. Now building independent products and writing about products & AI.",
+    "Product engineer who believes good software has a point of view on how work should be done. Building Octave and Fitz. Previously led GTM at Disquiet, growing it from 15K to 130K MAU in a year.",
   locale: "ko_KR",
   email: "williamjung0130@gmail.com",
   social: {
@@ -30,9 +29,12 @@ export const siteConfig = {
 } as const;
 
 // 글 주소는 여기서만 만든다. 목록·본문은 상대 경로(postPath), sitemap과
-// 구조화 데이터는 절대 URL(postUrl)이 필요하다 — lib/columns.ts와 같은 형태.
+// 구조화 데이터는 절대 URL(postUrl)이 필요하다.
 export const postPath = (slug: string) => `/posts/${slug}`;
 export const postUrl = (slug: string) => `${siteConfig.url}${postPath(slug)}`;
+// 영어판 글의 주소. 영어는 로케일 프리픽스가 붙는다(/en/posts/<slug>).
+export const englishPostPath = (slug: string) => `/en${postPath(slug)}`;
+export const englishPostUrl = (slug: string) => `${siteConfig.url}${englishPostPath(slug)}`;
 
 // canonical + hreflang을 한 번에 만든다.
 //
@@ -87,7 +89,7 @@ export function personSchema() {
     name: siteConfig.name,
     alternateName: siteConfig.alternateName,
     url: siteConfig.url,
-    description: aboutContent.intro[MACHINE_LOCALE].join(" "),
+    description: siteConfig.description,
     email: `mailto:${siteConfig.email}`,
     knowsAbout: [
       ...aboutContent.stack,
@@ -100,19 +102,4 @@ export function personSchema() {
       siteConfig.social.disquiet,
     ],
   } as const;
-}
-
-
-// 상세 페이지 5개의 메타데이터는 형태가 같다 — 제목·설명·hreflang이 전부 항목에서
-// 나온다. lib/nav-entries.ts가 아니라 여기 있는 이유: 그쪽은 값 import가 없는 순수
-// 데이터여야 테스트가 Next 런타임 없이 그대로 읽을 수 있다.
-export function entryMetadata(entry: NavEntry, locale: Locale): Metadata {
-  const { title, body } = entry.preview[locale];
-
-  return {
-    title: entry.label[locale],
-    description: body,
-    alternates: alternatesFor(locale, entry.path),
-    openGraph: { title, description: body, url: entry.path },
-  };
 }
