@@ -1,6 +1,4 @@
-import type { Metadata } from "next";
 import { aboutContent, MACHINE_LOCALE } from "./about-content";
-import type { NavEntry } from "./nav-entries";
 import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from "./i18n";
 
 export const siteConfig = {
@@ -32,7 +30,7 @@ export const siteConfig = {
 } as const;
 
 // 글 주소는 여기서만 만든다. 목록·본문은 상대 경로(postPath), sitemap과
-// 구조화 데이터는 절대 URL(postUrl)이 필요하다 — lib/columns.ts와 같은 형태.
+// 구조화 데이터는 절대 URL(postUrl)이 필요하다.
 export const postPath = (slug: string) => `/posts/${slug}`;
 export const postUrl = (slug: string) => `${siteConfig.url}${postPath(slug)}`;
 
@@ -102,19 +100,4 @@ export function personSchema() {
       siteConfig.social.disquiet,
     ],
   } as const;
-}
-
-
-// 상세 페이지 5개의 메타데이터는 형태가 같다 — 제목·설명·hreflang이 전부 항목에서
-// 나온다. lib/nav-entries.ts가 아니라 여기 있는 이유: 그쪽은 값 import가 없는 순수
-// 데이터여야 테스트가 Next 런타임 없이 그대로 읽을 수 있다.
-export function entryMetadata(entry: NavEntry, locale: Locale): Metadata {
-  const { title, body } = entry.preview[locale];
-
-  return {
-    title: entry.label[locale],
-    description: body,
-    alternates: alternatesFor(locale, entry.path),
-    openGraph: { title, description: body, url: entry.path },
-  };
 }

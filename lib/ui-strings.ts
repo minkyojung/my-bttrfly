@@ -11,27 +11,9 @@ import type { Locale } from "./i18n";
 // 글 본문과 프론트매터는 여기 들어오지 않는다. 그건 콘텐츠지 UI가 아니다.
 interface Strings {
   nav: {
-    // 언어 토글이 가리키는 '반대편' 언어의 이름.
-    switchTo: string;
     backHome: string;
   };
-  // 아직 내용을 쓰지 않은 상세 페이지의 자리 문구.
-  comingSoon: string;
   notFound: string;
-  about: {
-    background: string;
-    selectedWork: string;
-    stack: string;
-    exploring: string;
-    more: string;
-  };
-  post: {
-    uncategorized: string;
-  };
-  column: {
-    count: (n: number) => string;
-    seeAll: (total: number) => string;
-  };
   // 화면 구석의 AI 영상통화 버튼(components/TalkButton.tsx).
   talk: {
     start: string;
@@ -43,25 +25,9 @@ interface Strings {
 
 const ko: Strings = {
   nav: {
-    switchTo: "EN",
     backHome: "← 처음으로",
   },
-  comingSoon: "아직 쓰는 중입니다.",
   notFound: "페이지를 찾을 수 없습니다.",
-  about: {
-    background: "Work",
-    selectedWork: "Selected work",
-    stack: "Stack",
-    exploring: "Currently exploring",
-    more: "More",
-  },
-  post: {
-    uncategorized: "Writing",
-  },
-  column: {
-    count: (n) => `${n} posts`,
-    seeAll: (total) => `All ${total} posts →`,
-  },
   talk: {
     start: "AI 민교와 영상통화",
     connecting: "연결하는 중…",
@@ -72,25 +38,9 @@ const ko: Strings = {
 
 const en: Strings = {
   nav: {
-    switchTo: "KO",
     backHome: "← Back home",
   },
-  comingSoon: "Still writing this one.",
   notFound: "This page doesn't exist.",
-  about: {
-    background: "Background",
-    selectedWork: "Selected work",
-    stack: "Stack",
-    exploring: "Currently exploring",
-    more: "More",
-  },
-  post: {
-    uncategorized: "Writing",
-  },
-  column: {
-    count: (n) => `${n} posts`,
-    seeAll: (total) => `All ${total} posts →`,
-  },
   talk: {
     start: "Video call with AI Minkyo",
     connecting: "Connecting…",

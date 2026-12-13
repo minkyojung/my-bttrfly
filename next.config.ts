@@ -37,6 +37,20 @@ const nextConfig: NextConfig = {
   // 검증 빌드는 NEXT_DIST_DIR로 디렉터리를 분리해서 돌린다(npm run build:check).
   distDir: process.env.NEXT_DIST_DIR || ".next",
 
+  // 지운 페이지의 옛 주소. 밖에서 이미 걸린 링크와 검색 결과가 404가 되지 않게
+  // 내용이 옮겨 간 곳으로 넘긴다 — 소개 페이지들은 홈으로, 분류별 글 목록은 전체
+  // 글 목록으로. redirects는 middleware보다 먼저 검사되므로 로케일이 붙은 주소와
+  // 붙지 않은 주소를 따로 적는다.
+  async redirects() {
+    const pages = "books|bookclub|influences|now|how-i-work|disquiet";
+    return [
+      { source: `/:page(${pages})`, destination: "/", permanent: true },
+      { source: `/:locale(ko|en)/:page(${pages})`, destination: "/:locale", permanent: true },
+      { source: "/columns/:column", destination: "/writing", permanent: true },
+      { source: "/:locale(ko|en)/columns/:column", destination: "/writing", permanent: true },
+    ];
+  },
+
   // headers는 파일시스템보다 먼저 검사되므로 public/ 아래 정적 파일에도 적용된다.
   async headers() {
     return [

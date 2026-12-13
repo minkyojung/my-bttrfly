@@ -1,13 +1,8 @@
 import { notFound } from "next/navigation";
 import { Primitives } from "@/components/gallery/Primitives";
-import { Bio } from "@/components/site/bio";
-import { Contact } from "@/components/site/contact";
-import { HomeDock } from "@/components/site/home-dock";
 import { HomeList } from "@/components/site/home-list";
-import { HomeText } from "@/components/site/home-text";
 import { PostArticle } from "@/components/site/post";
 import { Posts } from "@/components/site/posts";
-import { Projects } from "@/components/site/projects";
 import type { Locale } from "@/lib/i18n";
 import { getPostBySlug } from "@/lib/markdown";
 
@@ -26,29 +21,9 @@ export interface GalleryView {
 
 export const GALLERY_VIEWS: readonly GalleryView[] = [
   {
-    id: "home-text",
-    title: "Home A",
-    render: (locale) => <HomeText locale={locale} />,
-  },
-  {
-    id: "home-dock",
-    title: "Home B",
-    render: (locale) => <HomeDock locale={locale} />,
-  },
-  {
     id: "home-list",
-    title: "Home C",
+    title: "Home",
     render: (locale) => <HomeList locale={locale} />,
-  },
-  {
-    id: "bio",
-    title: "Bio",
-    render: (locale) => <Bio locale={locale} />,
-  },
-  {
-    id: "projects",
-    title: "Project",
-    render: (locale) => <Projects locale={locale} />,
   },
   {
     id: "posts",
@@ -59,11 +34,6 @@ export const GALLERY_VIEWS: readonly GalleryView[] = [
     id: "article",
     title: "Article",
     render: () => <ArticleSample />,
-  },
-  {
-    id: "contact",
-    title: "Contact",
-    render: () => <Contact />,
   },
   {
     id: "primitives",

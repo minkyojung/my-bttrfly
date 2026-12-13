@@ -30,7 +30,7 @@ const figtree = Figtree({
 // 로케일을 모르면 /en 페이지가 한국어로 선언된다.
 //
 // generateStaticParams는 일부러 여기 두지 않는다. 여기서 로케일을 생성하면 하위
-// 페이지의 파라미터와 곱해져서, 한국어에만 존재해야 할 /posts/*·/columns/* 가
+// 페이지의 파라미터와 곱해져서, 한국어에만 존재해야 할 /posts/* 가
 // /en 아래에도 생성된다. 각 페이지가 자기 조합을 직접 선언한다.
 
 export async function generateMetadata({

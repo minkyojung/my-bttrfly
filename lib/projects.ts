@@ -15,7 +15,7 @@ export interface Project {
   // 한 줄. 목록의 행과 상호작용 카드가 같은 문장을 쓴다.
   summary: Record<Locale, string>;
   // 눌렀을 때 가는 곳. https 주소(저장소·서비스)이거나, 사이트 안의 페이지면
-  // 로케일 프리픽스 없는 경로(/disquiet)다.
+  // 로케일 프리픽스 없는 경로(/writing)다.
   href?: string;
   // public/ 아래의 아이콘. 없으면 화면이 이름 첫 글자로 대신한다.
   icon?: string;

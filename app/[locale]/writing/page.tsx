@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Posts } from "@/components/site/posts";
-import { getEntry } from "@/lib/nav-entries";
-import { entryMetadata } from "@/lib/site-config";
-import { DEFAULT_LOCALE, LOCALES, isLocale } from "@/lib/i18n";
+import { alternatesFor } from "@/lib/site-config";
+import { DEFAULT_LOCALE, LOCALES, isLocale, type Locale } from "@/lib/i18n";
 
-const ENTRY = getEntry("writing");
+const DESCRIPTION: Record<Locale, string> = {
+  ko: "제품과 AI, 그리고 만드는 일에 대해 씁니다.",
+  en: "I write about products, AI, and the work of building.",
+};
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -16,7 +18,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale: raw } = await params;
-  return entryMetadata(ENTRY, isLocale(raw) ? raw : DEFAULT_LOCALE);
+  const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
+
+  return {
+    title: "Writing",
+    description: DESCRIPTION[locale],
+    alternates: alternatesFor(locale, "/writing"),
+    openGraph: { title: "Writing", description: DESCRIPTION[locale], url: "/writing" },
+  };
 }
 
 // 글 목록. 홈의 About me("writing in public")가 이리로 들어오는 입구다.
