@@ -6,6 +6,7 @@ import { getAllPosts } from "@/lib/markdown";
 import { PROJECTS } from "@/lib/projects";
 import { postPath, siteConfig } from "@/lib/site-config";
 import { WORK } from "@/lib/work";
+import { ExpandableLine } from "./expandable-line";
 
 // 홈 후보: 한 페이지에 소개, 경력, 프로젝트, 글을 한 열로 싣는다.
 //
@@ -31,8 +32,8 @@ function Heading({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-3 font-medium text-fg">{children}</h2>;
 }
 
-// 한 줄: 왼쪽 칸(연도·기간), `이름, 설명`, 오른쪽 끝(숫자).
-function Line({
+// 한 줄의 내용: 왼쪽 칸(연도·기간), `이름, 설명`, 오른쪽 끝(숫자).
+function LineContent({
   aside,
   name,
   detail,
@@ -46,14 +47,11 @@ function Line({
   metric?: string;
 }) {
   return (
-    <li data-line className={`flex items-baseline gap-4 py-1 ${LINE}`}>
+    <>
       <span className="w-20 shrink-0 tabular-nums text-fg-subtle">{aside}</span>
       <span className="min-w-0 flex-1">
         {href ? (
-          <SmartLink
-            href={href}
-            className="text-fg no-underline"
-          >
+          <SmartLink href={href} className="text-fg no-underline">
             {name}
           </SmartLink>
         ) : (
@@ -64,8 +62,37 @@ function Line({
       {metric && (
         <span className="shrink-0 tabular-nums text-fg-subtle">{metric}</span>
       )}
-    </li>
+    </>
   );
+}
+
+// 문장 속 표시 두 가지만 읽는다: **이름**은 밝게, [말](주소)는 밝은 링크로.
+// 고유명사만 따라 읽어도 요지가 읽히게 한다.
+const MARK = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/;
+
+function Emphasis({ text }: { text: string }) {
+  return text.split(MARK).map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) {
+      return (
+        <SmartLink
+          key={i}
+          href={link[2]}
+          className="text-fg underline decoration-fg-subtle underline-offset-4 transition-opacity duration-150 hover:opacity-60"
+        >
+          {link[1]}
+        </SmartLink>
+      );
+    }
+    if (part.startsWith("**")) {
+      return (
+        <span key={i} className="text-fg">
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+    return part;
+  });
 }
 
 // YYYY-MM-DD를 직접 쪼갠다 — Date로 파싱하면 UTC 기준이라 날짜가 하루 밀릴 수 있다.
@@ -90,9 +117,10 @@ export async function HomeList({ locale }: { locale: Locale }) {
 
   return (
     <main className="group/page min-h-screen break-keep bg-background pb-24 pt-24 font-sans text-sm font-normal leading-relaxed tracking-normal">
-      <div className="mx-auto max-w-md px-6">
+      <div className="mx-auto max-w-xl px-6">
         <header className="flex items-center justify-between">
-          <h1 className="font-medium text-fg">{siteConfig.displayName[locale]}</h1>
+          {/* About me와 같이 홈은 영어로 읽힌다. */}
+          <h1 className="font-medium text-fg">{siteConfig.displayName.en}</h1>
           <nav className="flex gap-4">
             {contacts.map((contact) => (
               <SmartLink
@@ -112,40 +140,75 @@ export async function HomeList({ locale }: { locale: Locale }) {
 
         <section className="mt-12">
           <Heading>About me</Heading>
-          {aboutContent.intro[locale].map((paragraph) => (
-            <p key={paragraph} className="text-fg-muted">
-              {paragraph}
-            </p>
-          ))}
-        </section>
-
-        <section className="mt-12">
-          <Heading>Work</Heading>
-          <ul>
-            {WORK.map((work) => (
-              <Line
-                key={work.period}
-                aside={work.period}
-                name={work.name[locale]}
-                detail={work.role?.[locale]}
-                href={resolve(work.href, locale)}
-                metric={work.metric}
-              />
+          <ul className="list-disc space-y-2 pl-4 text-fg-muted marker:text-fg-subtle">
+            {aboutContent.aboutMe.map((line) => (
+              <li key={line} className="pl-1">
+                <Emphasis text={line} />
+              </li>
             ))}
           </ul>
         </section>
 
         <section className="mt-12">
-          <Heading>Projects</Heading>
+          <Heading>Work</Heading>
           <ul>
-            {PROJECTS.map((project) => (
-              <Line
-                key={project.slug}
-                name={project.name}
-                detail={project.summary[locale]}
-                href={resolve(project.href, locale)}
-              />
-            ))}
+            {WORK.map((work) => {
+              const content = (
+                <LineContent
+                  aside={work.period}
+                  name={work.name[locale]}
+                  detail={work.role?.[locale]}
+                  href={resolve(work.href, locale)}
+                  metric={work.metric}
+                />
+              );
+
+              // 설명이 있는 줄은 누르면 그 아래로 펼쳐진다. └는 윗줄에 딸린 말이라는 표시다.
+              return work.description ? (
+                <ExpandableLine key={work.period} row={content} className={LINE}>
+                  <p className="flex gap-4 pb-2 pt-0.5">
+                    <span className="w-20 shrink-0" />
+                    <span aria-hidden className="text-fg-subtle">
+                      └
+                    </span>
+                    <span className="min-w-0 flex-1 text-fg-muted">
+                      <Emphasis text={work.description} />
+                    </span>
+                  </p>
+                </ExpandableLine>
+              ) : (
+                <li
+                  key={work.period}
+                  data-line
+                  className={`flex items-baseline gap-4 py-1 ${LINE}`}
+                >
+                  {content}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className="mt-12">
+          <Heading>Projects</Heading>
+          {/* 왼쪽 칸에 넣을 연도가 없어 칸을 비우는 대신, About me와 같은 불릿으로 왼쪽에 붙인다. */}
+          <ul className="list-disc space-y-2 pl-4 marker:text-fg-subtle">
+            {PROJECTS.map((project) => {
+              const href = resolve(project.href, locale);
+              return (
+                <li key={project.slug} data-line className={`pl-1 ${LINE}`}>
+                  {href ? (
+                    <SmartLink href={href} className="text-fg no-underline">
+                      {project.name}
+                    </SmartLink>
+                  ) : (
+                    <span className="text-fg">{project.name}</span>
+                  )}
+                  {/* 위의 About me와 같이 홈은 영어로 읽힌다. */}
+                  <span className="text-fg-muted">, {project.summary.en}</span>
+                </li>
+              );
+            })}
           </ul>
         </section>
 

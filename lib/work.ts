@@ -12,19 +12,33 @@ export interface Work {
   href?: string;
   // 오른쪽 끝에 붙는 증거 한 단어. 숫자가 있는 줄에만 둔다.
   metric?: string;
+  // 줄을 누르면 펼쳐지는 설명. 홈이 영어로 읽히는 자리라 영어로만 둔다.
+  // **이름**은 밝게 그려진다. 설명이 있는 줄은 누르면 펼쳐지므로 href를 두지 않는다.
+  description?: string;
 }
 
 export const WORK: readonly Work[] = [
   {
+    period: "2026–",
+    name: { ko: "Horizon Press", en: "Horizon Press" },
+    role: { ko: "Translator", en: "Translator" },
+    href: "https://www.instagram.com/hrznpress/",
+  },
+  // 병역의 영어 표기. 병무청 영문 누리집과 법제처 영문 법령이 사회복무요원을
+  // "Social Service Personnel"로 쓴다. "Alternative civilian service"는 쓰지 않는다 —
+  // 영어로는 양심적 병역거부자의 대체복무(대체역)를 가리키는 말이라 뜻이 달라진다.
+  {
     period: "2024–2026",
-    name: { ko: "사회복무요원", en: "Alternative civilian service" },
+    name: { ko: "Military Service", en: "Military Service" },
+    role: { ko: "Social Service Personnel", en: "Social Service Personnel" },
   },
   {
     period: "2023–2024",
     name: { ko: "Disquiet", en: "Disquiet" },
     role: { ko: "Growth/Ops", en: "Growth/Ops" },
-    href: "/disquiet",
     metric: "130K MAU",
+    description:
+      "Korea's largest startup community. Grew MAU from 15K to 130K in a year. Acquired by **Relate** (YC22).",
   },
   {
     period: "2021–2023",

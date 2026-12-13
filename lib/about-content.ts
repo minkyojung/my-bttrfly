@@ -21,6 +21,16 @@ export const aboutContent = {
     ],
   },
 
+  // 홈(Home C)의 About me. 채용 담당자가 영어로 훑어보는 자리라 언어와 상관없이
+  // 영어로 둔다. **로 감싼 말(고유명사)은 밝게, [말](주소)는 밝은 링크로,
+  // 나머지는 흐리게 그린다.
+  aboutMe: [
+    "I believe good software has a point of view on how work should be done.",
+    "I look for old books that deserve a second life, which is why I love **Stripe Press**.",
+    "I also [take photos](https://www.instagram.com/williamjungfilm/), in case this software thing doesn't work out.",
+    "Open to product engineering roles.",
+  ],
+
   background: [
     {
       period: "2024–2026",

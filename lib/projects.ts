@@ -25,22 +25,20 @@ export interface Project {
 
 export const PROJECTS: readonly Project[] = [
   {
-    slug: "flowcap",
-    name: "Flowcap",
+    slug: "octave",
+    name: "Octave",
     summary: {
-      ko: "Agent가 작업을 관찰하고 여러 언어로 설명합니다.",
-      en: "An agent watches your work and explains it in multiple languages.",
+      ko: "Claude Code를 더 잘 쓰기 위한 Mac 앱입니다.",
+      en: "a better way to use Claude Code",
     },
-    href: "https://github.com/minkyojung/flowcap",
-    stack: ["Swift"],
+    href: "https://octave-page-delta.vercel.app/",
   },
   {
-    slug: "momo",
-    name: "Momo",
+    slug: "fitz",
+    name: "Fitz",
     summary: {
-      ko: "Gmail, Slack 등의 데이터를 가져와 Graph Memory를 만듭니다.",
-      en: "Pulls data from Gmail, Slack and more to build a graph memory.",
+      ko: "책 번역을 위한 에이전트 하네스입니다.",
+      en: "an agent harness for translating books",
     },
-    href: "https://github.com/momo-personal-assistant/momo-research",
   },
 ];
