@@ -38,6 +38,13 @@ interface Strings {
     count: (n: number) => string;
     seeAll: (total: number) => string;
   };
+  // 화면 구석의 AI 영상통화 버튼(components/TalkButton.tsx).
+  talk: {
+    start: string;
+    connecting: string;
+    end: string;
+    unavailable: string;
+  };
 }
 
 const ko: Strings = {
@@ -65,6 +72,12 @@ const ko: Strings = {
     count: (n) => `${n} posts`,
     seeAll: (total) => `All ${total} posts →`,
   },
+  talk: {
+    start: "AI 민교와 영상통화",
+    connecting: "연결하는 중…",
+    end: "통화 끝내기",
+    unavailable: "지금은 통화할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+  },
 };
 
 const en: Strings = {
@@ -91,6 +104,12 @@ const en: Strings = {
   column: {
     count: (n) => `${n} posts`,
     seeAll: (total) => `All ${total} posts →`,
+  },
+  talk: {
+    start: "Video call with AI Minkyo",
+    connecting: "Connecting…",
+    end: "End call",
+    unavailable: "Can't start a call right now. Please try again later.",
   },
 };
 

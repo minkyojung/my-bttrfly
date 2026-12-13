@@ -76,6 +76,7 @@ const config: Config = {
       },
       zIndex: {
         popover: "var(--z-popover)",
+        talk: "var(--z-talk)",
         nav: "var(--z-nav)",
       },
       maxWidth: {

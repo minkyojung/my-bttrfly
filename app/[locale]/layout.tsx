@@ -3,7 +3,9 @@ import { Figtree } from "next/font/google";
 import "../globals.css";
 import { NavBar } from "@/components/NavBar";
 import { JsonLd } from "@/components/JsonLd";
+import { TalkButton } from "@/components/TalkButton";
 import { personSchema, siteConfig, alternatesFor } from "@/lib/site-config";
+import { isTalkEnabled } from "@/lib/tavus";
 import {
   DEFAULT_LOCALE,
   HTML_LANG,
@@ -86,6 +88,7 @@ export default async function RootLayout({
         <JsonLd data={personSchema()} />
         <NavBar locale={locale} />
         {children}
+        {isTalkEnabled() && <TalkButton locale={locale} />}
       </body>
     </html>
   );
