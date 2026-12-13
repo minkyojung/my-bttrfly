@@ -66,14 +66,6 @@ export function sectionFromSlug(slug: string) {
   return SECTIONS.find((s) => s.key === slug);
 }
 
-// post.category가 속한 섹션을 찾는다. 글 상세 페이지가 "같은 섹션의 다른 글"을
-// 고를 때 category 하나가 아니라 섹션 전체(Essays+Newsletter+Retrospectives)에서
-// 골라야 하므로 필요하다.
-export function sectionOf(category: string | undefined) {
-  if (!category) return undefined;
-  return SECTIONS.find((s) => (s.categories as readonly string[]).includes(category));
-}
-
 export interface SectionGroup {
   value: string;
   label: string;

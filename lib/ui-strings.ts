@@ -32,7 +32,6 @@ interface Strings {
   };
   post: {
     uncategorized: string;
-    moreIn: (category: string) => string;
   };
   column: {
     count: (n: number) => string;
@@ -66,7 +65,6 @@ const ko: Strings = {
   },
   post: {
     uncategorized: "Writing",
-    moreIn: (category) => `More in ${category}`,
   },
   column: {
     count: (n) => `${n} posts`,
@@ -99,7 +97,6 @@ const en: Strings = {
   },
   post: {
     uncategorized: "Writing",
-    moreIn: (category) => `More in ${category}`,
   },
   column: {
     count: (n) => `${n} posts`,

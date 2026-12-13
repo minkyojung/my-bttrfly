@@ -5,9 +5,11 @@ import { Contact } from "@/components/site/contact";
 import { HomeDock } from "@/components/site/home-dock";
 import { HomeList } from "@/components/site/home-list";
 import { HomeText } from "@/components/site/home-text";
+import { PostArticle } from "@/components/site/post";
 import { Posts } from "@/components/site/posts";
 import { Projects } from "@/components/site/projects";
 import type { Locale } from "@/lib/i18n";
+import { getPostBySlug } from "@/lib/markdown";
 
 // 갤러리는 개발할 때만 여는 작업대다. 후보 화면을 실제 레이아웃·실제 데이터로
 // 띄워 놓고 배치를 고른다.
@@ -54,6 +56,11 @@ export const GALLERY_VIEWS: readonly GalleryView[] = [
     render: () => <Posts />,
   },
   {
+    id: "article",
+    title: "Article",
+    render: () => <ArticleSample />,
+  },
+  {
     id: "contact",
     title: "Contact",
     render: () => <Contact />,
@@ -64,6 +71,14 @@ export const GALLERY_VIEWS: readonly GalleryView[] = [
     render: (locale) => <Primitives locale={locale} />,
   },
 ];
+
+// 글 화면의 표본. 발행된 글 가운데 소제목, 인용문, 번호 목록, 구분선이 모두
+// 들어 있는 한 편을 띄운다.
+async function ArticleSample() {
+  const post = await getPostBySlug("ai-leverage-mindset");
+  if (!post) notFound();
+  return <PostArticle post={post} />;
+}
 
 // 프로덕션에서는 갤러리 주소가 전부 404다. 갤러리의 모든 페이지가 맨 먼저 부른다.
 export function devOnly() {
