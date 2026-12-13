@@ -1,3 +1,6 @@
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ArrowMoveDownRightIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { SmartLink } from "@/components/ui/link";
 import { aboutContent } from "@/lib/about-content";
 import { CONTACT_LOGOS } from "@/lib/contact-logos";
@@ -119,8 +122,15 @@ export async function HomeList({ locale }: { locale: Locale }) {
     <main className="group/page min-h-screen break-keep bg-background pb-24 pt-24 font-sans text-sm font-normal leading-relaxed tracking-normal">
       <div className="mx-auto max-w-xl px-6">
         <header className="flex items-center justify-between">
-          {/* About me와 같이 홈은 영어로 읽힌다. */}
-          <h1 className="font-medium text-fg">{siteConfig.displayName.en}</h1>
+          <div className="flex items-center gap-3">
+            {/* 이름이 바로 옆에 있으니 사진은 장식이다 — alt를 비운다. */}
+            <Avatar className="size-5">
+              <AvatarImage src="/images/profile.png" alt="" className="object-cover" />
+              <AvatarFallback className="text-[9px] text-fg-muted">MJ</AvatarFallback>
+            </Avatar>
+            {/* About me와 같이 홈은 영어로 읽힌다. */}
+            <h1 className="font-medium text-fg">{siteConfig.displayName.en}</h1>
+          </div>
           <nav className="flex gap-4">
             {contacts.map((contact) => (
               <SmartLink
@@ -140,7 +150,7 @@ export async function HomeList({ locale }: { locale: Locale }) {
 
         <section className="mt-12">
           <Heading>About me</Heading>
-          <ul className="list-disc space-y-2 pl-4 text-fg-muted marker:text-fg-subtle">
+          <ul className="list-disc space-y-1.5 pl-4 text-fg-muted marker:text-fg-subtle">
             {aboutContent.aboutMe.map((line) => (
               <li key={line} className="pl-1">
                 <Emphasis text={line} />
@@ -151,7 +161,7 @@ export async function HomeList({ locale }: { locale: Locale }) {
 
         <section className="mt-12">
           <Heading>Work</Heading>
-          <ul>
+          <ul className="space-y-0.5">
             {WORK.map((work) => {
               const content = (
                 <LineContent
@@ -163,14 +173,17 @@ export async function HomeList({ locale }: { locale: Locale }) {
                 />
               );
 
-              // 설명이 있는 줄은 누르면 그 아래로 펼쳐진다. └는 윗줄에 딸린 말이라는 표시다.
+              // 설명이 있는 줄은 누르면 그 아래로 펼쳐진다. 꺾인 화살표는 윗줄에 딸린 말이라는 표시다.
               return work.description ? (
                 <ExpandableLine key={work.period} row={content} className={LINE}>
                   <p className="flex gap-4 pb-2 pt-0.5">
                     <span className="w-20 shrink-0" />
-                    <span aria-hidden className="text-fg-subtle">
-                      └
-                    </span>
+                    <HugeiconsIcon
+                      icon={ArrowMoveDownRightIcon}
+                      aria-hidden
+                      strokeWidth={1.5}
+                      className="mt-1 size-3.5 shrink-0 text-fg-subtle"
+                    />
                     <span className="min-w-0 flex-1 text-fg-muted">
                       <Emphasis text={work.description} />
                     </span>
@@ -180,7 +193,7 @@ export async function HomeList({ locale }: { locale: Locale }) {
                 <li
                   key={work.period}
                   data-line
-                  className={`flex items-baseline gap-4 py-1 ${LINE}`}
+                  className={`flex items-baseline gap-4 py-0.5 ${LINE}`}
                 >
                   {content}
                 </li>
@@ -192,7 +205,7 @@ export async function HomeList({ locale }: { locale: Locale }) {
         <section className="mt-12">
           <Heading>Projects</Heading>
           {/* 왼쪽 칸에 넣을 연도가 없어 칸을 비우는 대신, About me와 같은 불릿으로 왼쪽에 붙인다. */}
-          <ul className="list-disc space-y-2 pl-4 marker:text-fg-subtle">
+          <ul className="list-disc space-y-1.5 pl-4 marker:text-fg-subtle">
             {PROJECTS.map((project) => {
               const href = resolve(project.href, locale);
               return (
@@ -217,7 +230,7 @@ export async function HomeList({ locale }: { locale: Locale }) {
           {years.map((year) => (
             <div key={year} className="mb-5 flex gap-4">
               <span className="w-20 shrink-0 tabular-nums text-fg-subtle">{year}</span>
-              <ul className="min-w-0 flex-1 space-y-2.5">
+              <ul className="min-w-0 flex-1 space-y-2">
                 {posts
                   .filter((post) => post.date.startsWith(year))
                   .map((post) => (
