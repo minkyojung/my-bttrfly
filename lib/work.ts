@@ -20,6 +20,17 @@ export interface Work {
 
 export const WORK: readonly Work[] = [
   {
+    period: "2026",
+    name: { ko: "SKALA", en: "SKALA" },
+    role: { ko: "AI Developer", en: "AI Developer" },
+    metric: "−79% workload",
+    description: [
+      "One of 350 developers selected nationwide by SK.",
+      "Built a corporate card fraud detector.",
+      "Found new fraud patterns and cut workload by 79%.",
+    ],
+  },
+  {
     period: "2026–",
     name: { ko: "Horizon Press", en: "Horizon Press" },
     role: { ko: "Translator", en: "Translator" },
