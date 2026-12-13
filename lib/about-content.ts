@@ -8,7 +8,7 @@ export const aboutContent = {
   // 나머지는 흐리게 그린다.
   aboutMe: [
     "Good software has a point of view on how work should be done.",
-    "Love **Stripe Press** for giving old books a second life.",
+    "Love Stripe Press for giving old books a second life.",
     "[Writing in public](/writing) for four years.",
     "[Taking photos](https://www.instagram.com/williamjungfilm/), in case this software thing doesn't work out.",
   ],
