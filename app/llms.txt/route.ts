@@ -1,6 +1,9 @@
 import { getAllPosts } from "@/lib/markdown";
 import { siteConfig, postUrl } from "@/lib/site-config";
 import { aboutContent, MACHINE_LOCALE } from "@/lib/about-content";
+import { toPlainText } from "@/lib/markup";
+import { PROJECTS } from "@/lib/projects";
+import { WORK } from "@/lib/work";
 
 export const dynamic = "force-static";
 
@@ -25,20 +28,34 @@ export async function GET() {
   sections.push("");
   sections.push(`> ${siteConfig.description}`);
   sections.push("");
-  sections.push(...aboutContent.intro[MACHINE_LOCALE]);
+  // 홈과 같은 데이터를 읽는다 — 화면과 이 문서가 서로 다른 말을 하지 않게.
+  sections.push("## About");
+  for (const line of aboutContent.aboutMe) {
+    sections.push(`- ${toPlainText(line, siteConfig.url)}`);
+  }
+  sections.push(`- ${aboutContent.status}`);
   sections.push("");
 
-  sections.push("## Background");
-  for (const item of aboutContent.background) {
-    sections.push(`- ${item.period}: ${item.role[MACHINE_LOCALE]}`);
+  sections.push("## Work");
+  for (const work of WORK) {
+    const role = work.role ? `, ${work.role[MACHINE_LOCALE]}` : "";
+    const metric = work.metric ? ` (${work.metric})` : "";
+    sections.push(`- ${work.period}: ${work.name[MACHINE_LOCALE]}${role}${metric}`);
+    for (const line of work.description ?? []) {
+      sections.push(`  - ${toPlainText(line, siteConfig.url)}`);
+    }
   }
   sections.push("");
 
-  sections.push("## Selected work");
-  for (const item of aboutContent.selectedWork) {
-    sections.push(
-      `- [${item.name}](${item.url}): ${item.description[MACHINE_LOCALE]}`
-    );
+  sections.push("## Projects");
+  for (const project of PROJECTS) {
+    const name = project.href?.startsWith("http")
+      ? `[${project.name}](${project.href})`
+      : project.name;
+    sections.push(`- ${name}: ${project.summary[MACHINE_LOCALE]}`);
+    for (const line of project.details ?? []) {
+      sections.push(`  - ${toPlainText(line, siteConfig.url)}`);
+    }
   }
   sections.push("");
 

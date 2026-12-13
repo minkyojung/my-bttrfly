@@ -10,9 +10,11 @@ export const siteConfig = {
   // 프로필에 보이는 이름. name/alternateName은 메타데이터·구조화 데이터가 쓰는
   // 기계용 값이라 영어로 고정돼 있고, 사람이 읽는 이름만 로케일을 따른다.
   displayName: { ko: "정민교", en: "Minkyo Jung" },
-  role: "Operator × Engineer",
+  role: "Product Engineer",
+  // 검색 결과와 링크 미리보기에 뜨는 문장. 홈의 About me·Work·Projects와 같은
+  // 사실만 적는다 — 숫자가 홈과 다르면 어느 쪽도 믿을 수 없게 된다.
   description:
-    "Operator × engineer. Previously led operations at Disquiet, growing the community from 15,000 to 100,000 members. Now building independent products and writing about products & AI.",
+    "Product engineer who believes good software has a point of view on how work should be done. Building Octave and Fitz. Previously led GTM at Disquiet, growing it from 15K to 130K MAU in a year.",
   locale: "ko_KR",
   email: "williamjung0130@gmail.com",
   social: {
@@ -87,7 +89,7 @@ export function personSchema() {
     name: siteConfig.name,
     alternateName: siteConfig.alternateName,
     url: siteConfig.url,
-    description: aboutContent.intro[MACHINE_LOCALE].join(" "),
+    description: siteConfig.description,
     email: `mailto:${siteConfig.email}`,
     knowsAbout: [
       ...aboutContent.stack,

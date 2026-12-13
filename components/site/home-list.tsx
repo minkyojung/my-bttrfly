@@ -4,6 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { SmartLink } from "@/components/ui/link";
 import { aboutContent } from "@/lib/about-content";
 import { localePath, type Locale } from "@/lib/i18n";
+import { parseMarks } from "@/lib/markup";
 import { PROJECTS } from "@/lib/projects";
 import { siteConfig } from "@/lib/site-config";
 import { WORK } from "@/lib/work";
@@ -71,32 +72,29 @@ function LineContent({
   );
 }
 
-// 문장 속 표시 두 가지만 읽는다: **이름**은 밝게, [말](주소)는 밝은 링크로.
+// 문장 속 표시(lib/markup.ts)를 그린다: **이름**은 밝게, [말](주소)는 밝은 링크로.
 // 고유명사만 따라 읽어도 요지가 읽히게 한다.
-const MARK = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/;
-
 function Emphasis({ text }: { text: string }) {
-  return text.split(MARK).map((part, i) => {
-    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (link) {
+  return parseMarks(text).map((mark, i) => {
+    if (mark.type === "link") {
       return (
         <SmartLink
           key={i}
-          href={link[2]}
+          href={mark.href}
           className="text-fg underline decoration-fg-subtle underline-offset-4 transition-opacity duration-150 hover:opacity-60"
         >
-          {link[1]}
+          {mark.text}
         </SmartLink>
       );
     }
-    if (part.startsWith("**")) {
+    if (mark.type === "strong") {
       return (
         <span key={i} className="text-fg">
-          {part.slice(2, -2)}
+          {mark.text}
         </span>
       );
     }
-    return part;
+    return mark.text;
   });
 }
 
