@@ -3,12 +3,12 @@ import { ArrowMoveDownRightIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { SmartLink } from "@/components/ui/link";
 import { aboutContent } from "@/lib/about-content";
-import { CONTACT_LOGOS } from "@/lib/contact-logos";
 import { DEFAULT_LOCALE, localePath, type Locale } from "@/lib/i18n";
 import { getAllPosts } from "@/lib/markdown";
 import { PROJECTS } from "@/lib/projects";
 import { postPath, siteConfig } from "@/lib/site-config";
 import { WORK } from "@/lib/work";
+import { ContactLinks } from "./contact-links";
 import { ExpandableLine } from "./expandable-line";
 
 // 홈 후보: 한 페이지에 소개, 경력, 프로젝트, 글을 한 열로 싣는다.
@@ -63,7 +63,8 @@ function LineContent({
         {detail && <span className="text-fg-muted">, {detail}</span>}
       </span>
       {metric && (
-        <span className="shrink-0 tabular-nums text-fg-subtle">{metric}</span>
+        // 성과 숫자는 강조색으로 — 훑어보는 눈이 먼저 닿아야 하는 증거다.
+        <span className="shrink-0 tabular-nums text-brand">{metric}</span>
       )}
     </>
   );
@@ -112,12 +113,6 @@ export async function HomeList({ locale }: { locale: Locale }) {
   const posts = await getAllPosts();
   const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))];
 
-  const contacts = [
-    { label: "GitHub", href: siteConfig.social.github.url },
-    { label: "Email", href: `mailto:${siteConfig.email}` },
-    { label: "Substack", href: siteConfig.social.substack },
-  ] as const;
-
   return (
     <main className="group/page min-h-screen break-keep bg-background pb-24 pt-24 font-sans text-sm font-normal leading-relaxed tracking-normal">
       <div className="mx-auto max-w-xl px-6">
@@ -131,21 +126,7 @@ export async function HomeList({ locale }: { locale: Locale }) {
             {/* About me와 같이 홈은 영어로 읽힌다. */}
             <h1 className="font-medium text-fg">{siteConfig.displayName.en}</h1>
           </div>
-          <nav className="flex gap-4">
-            {contacts.map((contact) => (
-              <SmartLink
-                key={contact.label}
-                href={contact.href}
-                // 로고만 보이므로 이름은 여기서 읽힌다.
-                aria-label={contact.label}
-                className="text-fg-muted transition-colors duration-150 hover:text-fg"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-4">
-                  <path d={CONTACT_LOGOS[contact.label]} />
-                </svg>
-              </SmartLink>
-            ))}
-          </nav>
+          <ContactLinks />
         </header>
 
         <section className="mt-12">
@@ -156,6 +137,8 @@ export async function HomeList({ locale }: { locale: Locale }) {
                 <Emphasis text={line} />
               </li>
             ))}
+            {/* 강조색은 두 군데에만 쓴다 — 지금 일할 수 있다는 이 표시와, Work의 성과 숫자. */}
+            <li className="pl-1 marker:text-brand">{aboutContent.status}</li>
           </ul>
         </section>
 
@@ -175,19 +158,30 @@ export async function HomeList({ locale }: { locale: Locale }) {
 
               // 설명이 있는 줄은 누르면 그 아래로 펼쳐진다. 꺾인 화살표는 윗줄에 딸린 말이라는 표시다.
               return work.description ? (
-                <ExpandableLine key={work.period} row={content} className={LINE}>
-                  <p className="flex gap-4 pb-2 pt-0.5">
-                    <span className="w-20 shrink-0" />
-                    <HugeiconsIcon
-                      icon={ArrowMoveDownRightIcon}
-                      aria-hidden
-                      strokeWidth={1.5}
-                      className="mt-1 size-3.5 shrink-0 text-fg-subtle"
-                    />
-                    <span className="min-w-0 flex-1 text-fg-muted">
-                      <Emphasis text={work.description} />
-                    </span>
-                  </p>
+                // 처음부터 펼쳐 둔다 — 누르지 않아도 그 줄이 무슨 뜻인지 읽혀야 한다.
+                <ExpandableLine
+                  key={work.period}
+                  row={content}
+                  className={LINE}
+                  defaultOpen
+                >
+                  {/* 설명 한 항목마다 화살표 한 줄 — 불릿 대신 화살표가 윗줄에 딸렸다는 것까지 말해 준다. */}
+                  <ul className="space-y-0.5 pb-2 pt-0.5">
+                    {work.description.map((line) => (
+                      <li key={line} className="flex gap-4">
+                        <span className="w-20 shrink-0" />
+                        <HugeiconsIcon
+                          icon={ArrowMoveDownRightIcon}
+                          aria-hidden
+                          strokeWidth={1.5}
+                          className="mt-1 size-3.5 shrink-0 text-fg-subtle"
+                        />
+                        <span className="min-w-0 flex-1 text-fg-muted">
+                          <Emphasis text={line} />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </ExpandableLine>
               ) : (
                 <li

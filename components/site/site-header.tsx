@@ -1,14 +1,8 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SmartLink } from "@/components/ui/link";
-import { CONTACT_LOGOS } from "@/lib/contact-logos";
 import { localePath, type Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
-
-const CONTACTS = [
-  { label: "GitHub", href: siteConfig.social.github.url },
-  { label: "Email", href: `mailto:${siteConfig.email}` },
-  { label: "Substack", href: siteConfig.social.substack },
-] as const;
+import { ContactLinks } from "./contact-links";
 
 // 홈 밖의 페이지 맨 위에 놓는 줄. 홈 목록(home-list.tsx)의 머리와 같은 자리에
 // 같은 모양으로 놓여, 홈에서 글로 넘어가도 이름과 로고가 움직이지 않는다.
@@ -30,21 +24,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         {/* 홈과 같이 영어로 적는다. */}
         {siteConfig.displayName.en}
       </SmartLink>
-      <nav className="flex gap-4">
-        {CONTACTS.map((contact) => (
-          <SmartLink
-            key={contact.label}
-            href={contact.href}
-            // 로고만 보이므로 이름은 여기서 읽힌다.
-            aria-label={contact.label}
-            className="text-fg-muted transition-colors duration-150 hover:text-fg"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-4">
-              <path d={CONTACT_LOGOS[contact.label]} />
-            </svg>
-          </SmartLink>
-        ))}
-      </nav>
+      <ContactLinks />
     </header>
   );
 }

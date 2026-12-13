@@ -13,8 +13,9 @@ export interface Work {
   // 오른쪽 끝에 붙는 증거 한 단어. 숫자가 있는 줄에만 둔다.
   metric?: string;
   // 줄을 누르면 펼쳐지는 설명. 홈이 영어로 읽히는 자리라 영어로만 둔다.
-  // **이름**은 밝게 그려진다. 설명이 있는 줄은 누르면 펼쳐지므로 href를 두지 않는다.
-  description?: string;
+  // **이름**은 밝게, [말](주소)는 밝은 링크로 그려진다. 설명이 있는 줄은 누르면 펼쳐지므로 href를 두지 않는다.
+  // 한 항목이 화살표 한 줄이 된다.
+  description?: readonly string[];
 }
 
 export const WORK: readonly Work[] = [
@@ -37,8 +38,11 @@ export const WORK: readonly Work[] = [
     name: { ko: "Disquiet", en: "Disquiet" },
     role: { ko: "Growth/Ops", en: "Growth/Ops" },
     metric: "130K MAU",
-    description:
-      "Korea's largest startup community. Grew MAU from 15K to 130K in a year. Acquired by **Relate** (YC22).",
+    description: [
+      "Led GTM and B2B ads for Korea's largest startup community.",
+      "Grew it from 15K to 130K MAU in a year.",
+      "Acquired by [Relate](https://www.relate.kr/) (YC22).",
+    ],
   },
   {
     period: "2021–2023",

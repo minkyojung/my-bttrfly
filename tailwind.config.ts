@@ -35,6 +35,8 @@ const config: Config = {
           DEFAULT: token("--color-surface-elevated"),
           foreground: token("--color-fg"),
         },
+        // 강조색. shadcn/ui의 accent는 호버 배경이라는 다른 뜻이어서 이름을 따로 둔다.
+        brand: "var(--color-brand)",
         // shadcn/ui가 기대하는 이름들. 위의 사이트 토큰과 같은 변수를 본다.
         // border는 위의 border.DEFAULT가 그대로 그 역할을 한다.
         background: token("--color-bg"),
