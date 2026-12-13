@@ -33,6 +33,7 @@ export const WORK: readonly Work[] = [
     description: [
       "One of 350 developers selected nationwide by SK.",
       "Built a corporate card fraud detector.",
+      "Used rules, unsupervised ML, and a harness.",
       "Found new fraud patterns and cut workload by 79%.",
     ],
   },
