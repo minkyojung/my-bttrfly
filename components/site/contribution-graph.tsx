@@ -3,13 +3,13 @@ import { getGitHubData, type ContributionDay } from "@/lib/github";
 // GitHub의 최근 1년 기여(잔디). 서버에서 사각형 격자로 그린다 — 한 열이 한 주,
 // 위에서 아래로 일요일부터 토요일이다.
 //
-// 색은 페이지의 규칙을 따른다: 기여가 많을수록 밝게. 강조색은 가장 많은 날에만
-// 쓴다 — 칸마다 칠하면 강조색이 화면에서 가장 넓은 면이 된다.
+// 기여가 있는 날은 전부 강조색으로 칠하고, 많을수록 진하게 한다. 가장 많은 날만
+// 칠하면 나머지 날이 회색으로 묻혀 기여가 거의 없는 것처럼 보인다.
 const LEVEL_CLASS: Record<ContributionDay["level"], string> = {
   0: "bg-foreground/5",
-  1: "bg-foreground/15",
-  2: "bg-foreground/30",
-  3: "bg-foreground/50",
+  1: "bg-brand/30",
+  2: "bg-brand/50",
+  3: "bg-brand/75",
   4: "bg-brand",
 };
 
