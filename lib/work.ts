@@ -58,6 +58,6 @@ export const WORK: readonly Work[] = [
   {
     period: "21 ~ 23",
     name: { ko: "Mondragon Univ.", en: "Mondragon Univ." },
-    role: { ko: "BBA (WD)", en: "BBA (WD)" },
+    role: { ko: "BBA (Withdraw)", en: "BBA (Withdraw)" },
   },
 ];
