@@ -39,12 +39,14 @@ function Heading({ children }: { children: React.ReactNode }) {
 // 한 줄의 내용: 왼쪽 칸(연도·기간), `이름, 설명`, 오른쪽 끝(숫자).
 function LineContent({
   aside,
+  isWork = false,
   name,
   detail,
   href,
   metric,
 }: {
   aside?: string;
+  isWork?: boolean;
   name: string;
   detail?: string;
   href?: string;
@@ -52,7 +54,13 @@ function LineContent({
 }) {
   return (
     <>
-      <span className="w-20 shrink-0 tabular-nums text-fg-subtle">{aside}</span>
+      <span
+        className={`shrink-0 tabular-nums text-fg-subtle ${
+          isWork ? "w-full whitespace-nowrap min-[450px]:w-28" : "w-20"
+        }`}
+      >
+        {aside}
+      </span>
       <span className="min-w-0 flex-1">
         {href ? (
           <SmartLink href={href} className="text-fg no-underline">
@@ -99,12 +107,12 @@ function Emphasis({ text }: { text: string }) {
 
 // 펼친 줄 아래의 설명, 한 항목에 한 줄. 속이 빈 불릿이라 윗줄보다 한 단계 안쪽으로
 // 읽힌다. indent는 Work처럼 왼쪽에 기간 칸이 있는 줄에서 켠다 — 불릿이 기간 칸을
-// 건너 이름 아래에서 시작한다(w-20 + gap-4 = ml-24).
+// 건너 이름 아래에서 시작한다. 좁은 화면에서는 기간이 윗줄을 차지한다.
 function Details({ lines, indent }: { lines: readonly string[]; indent?: boolean }) {
   return (
     <ul
       className={`list-[circle] space-y-0.5 pb-2 pl-4 pt-0.5 text-fg-muted marker:text-fg-subtle ${
-        indent ? "ml-24" : ""
+        indent ? "min-[450px]:ml-32" : ""
       }`}
     >
       {lines.map((line) => (
@@ -159,6 +167,7 @@ export async function HomeList({ locale }: { locale: Locale }) {
             {WORK.map((work) => {
               const content = (
                 <LineContent
+                  isWork
                   aside={work.period}
                   name={work.name[locale]}
                   detail={work.role?.[locale]}
@@ -173,7 +182,7 @@ export async function HomeList({ locale }: { locale: Locale }) {
                 <ExpandableLine
                   key={work.period}
                   row={content}
-                  className={LINE}
+                  className={`${LINE} [&_button]:flex-wrap [&_button]:gap-y-0`}
                   defaultOpen
                 >
                   <Details lines={work.description} indent />
@@ -182,7 +191,7 @@ export async function HomeList({ locale }: { locale: Locale }) {
                 <li
                   key={work.period}
                   data-line
-                  className={`flex items-baseline gap-4 py-0.5 ${LINE}`}
+                  className={`flex flex-wrap items-baseline gap-x-4 py-0.5 ${LINE}`}
                 >
                   {content}
                 </li>

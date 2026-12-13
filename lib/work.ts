@@ -20,7 +20,13 @@ export interface Work {
 
 export const WORK: readonly Work[] = [
   {
-    period: "2026",
+    period: "26.10 ~",
+    name: { ko: "Horizon Press", en: "Horizon Press" },
+    role: { ko: "Translator", en: "Translator" },
+    href: "https://www.instagram.com/hrznpress/",
+  },
+  {
+    period: "26.07 ~ 26.12",
     name: { ko: "SKALA", en: "SKALA" },
     role: { ko: "AI Developer", en: "AI Developer" },
     metric: "−79% workload",
@@ -30,22 +36,16 @@ export const WORK: readonly Work[] = [
       "Found new fraud patterns and cut workload by 79%.",
     ],
   },
-  {
-    period: "2026–",
-    name: { ko: "Horizon Press", en: "Horizon Press" },
-    role: { ko: "Translator", en: "Translator" },
-    href: "https://www.instagram.com/hrznpress/",
-  },
   // 병역의 영어 표기. 병무청 영문 누리집과 법제처 영문 법령이 사회복무요원을
   // "Social Service Personnel"로 쓴다. "Alternative civilian service"는 쓰지 않는다 —
   // 영어로는 양심적 병역거부자의 대체복무(대체역)를 가리키는 말이라 뜻이 달라진다.
   {
-    period: "2024–2026",
+    period: "24 ~ 26",
     name: { ko: "Military Service", en: "Military Service" },
     role: { ko: "Social Service Personnel", en: "Social Service Personnel" },
   },
   {
-    period: "2023–2024",
+    period: "23 ~ 24",
     name: { ko: "Disquiet", en: "Disquiet" },
     role: { ko: "Growth/Ops", en: "Growth/Ops" },
     metric: "130K MAU",
@@ -56,7 +56,7 @@ export const WORK: readonly Work[] = [
     ],
   },
   {
-    period: "2021–2023",
+    period: "21 ~ 23",
     name: { ko: "Mondragon Univ.", en: "Mondragon Univ." },
     role: { ko: "BBA (WD)", en: "BBA (WD)" },
   },
