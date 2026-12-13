@@ -31,7 +31,7 @@ export function PostArticle({ post }: { post: Post }) {
     : post.canonical?.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
 
   return (
-    <main className="min-h-screen break-keep bg-background pb-24 pt-24 font-sans text-sm font-normal leading-relaxed tracking-normal">
+    <main className="min-h-screen break-keep bg-background pb-24 pt-16 font-sans text-sm font-normal leading-relaxed tracking-normal">
       <div className="mx-auto max-w-xl px-6">
         <SiteHeader locale={DEFAULT_LOCALE} />
 

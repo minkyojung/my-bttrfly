@@ -26,7 +26,7 @@ export async function Posts({ locale }: { locale: Locale }) {
   const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))];
 
   return (
-    <main className="group/page min-h-screen break-keep bg-background pb-24 pt-24 font-sans text-sm font-normal leading-relaxed tracking-normal">
+    <main className="group/page min-h-screen break-keep bg-background pb-24 pt-16 font-sans text-sm font-normal leading-relaxed tracking-normal">
       <div className="mx-auto max-w-xl px-6">
         <SiteHeader locale={locale} />
 

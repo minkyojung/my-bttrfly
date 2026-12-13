@@ -142,7 +142,7 @@ function Details({
 
 export function HomeList({ locale }: { locale: Locale }) {
   return (
-    <main className="group/page min-h-screen break-keep bg-background pb-24 pt-24 font-sans text-sm font-normal leading-relaxed tracking-normal">
+    <main className="group/page min-h-screen break-keep bg-background pb-24 pt-16 font-sans text-sm font-normal leading-relaxed tracking-normal">
       <div className="mx-auto max-w-xl px-6">
         <header className="flex items-center justify-between">
           <div className="flex items-center gap-3">
